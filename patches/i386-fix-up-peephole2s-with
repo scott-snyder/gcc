@@ -1,0 +1,25 @@
+Bottom: 23a1b2c4e8e1c339ae40489b05a6324bb0f8a1f0
+Top:    f7527f50fa7b31939969ff6c4e141ed81d8e4e5f
+Author: Jakub Jelinek <jakub@redhat.com>
+Date:   2026-05-20 11:51:10 +0200
+
+i386: Fix up peephole2s with const359_operand [PR125373]
+
+The following testcase ICEs, because the const359_operand peephole2s
+optimize multiplication of %rsp by 5 (or could by 3 or 9) into a lea.
+Which is not valid, because sp is not a valid index register.
+
+The following patch makes sure to use index_reg_operand predicate instead
+so that it won't match for the stack pointer.
+
+2026-05-20  Jakub Jelinek  <jakub@redhat.com>
+
+	PR target/125373
+	* config/i386/i386.md
+	(Convert imul by three, five and nine into lea define_peephole2s): Use
+	index_reg_operand instead of register_operand.
+
+	* gcc.c-torture/compile/pr125373.c: New test.
+
+Reviewed-by: Uros Bizjak <ubizjak@gmail.com>
+(cherry picked from commit 568d439f1d1f65eabed55a54da812a865dc5c946)

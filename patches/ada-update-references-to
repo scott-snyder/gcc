@@ -1,0 +1,15 @@
+Bottom: db358cfe7f1262fd06c2931045ac4ecfc8a3d3f0
+Top:    0d2c0c276c96fd14fba136dbfbc63365d55317ec
+Author: Denis Mazzucato <mazzucato@adacore.com>
+Date:   2026-05-28 15:50:11 +0200
+
+ada: Update references to Parameter Associations RM 6.4.1
+
+AI12-0095-1 added a paragraph after RM 6.4.1(6.3/3), all the subsequent RM
+references within 6.x may be off by one; this patch updates those references.
+
+gcc/ada/ChangeLog:
+
+	* sem_util.adb: Fix RM references.
+	* sem_util.ads: Likewise.
+	* sem_warn.adb: Likewise.

@@ -1,0 +1,18 @@
+Bottom: ea7bf554ca4faaf61749514565bb05001a2b1a6c
+Top:    24556135875c8390cb254009c3e679f0800bc3ac
+Author: Richard Biener <rguenther@suse.de>
+Date:   2026-06-02 14:42:42 +0200
+
+middle-end/125156 - preserve edge flags in cleanup_control_expr_graph
+
+cleanup_control_expr_graph when setting EDGE_FALLTHRU cleared all
+existing edge flags such as EDGE_IRREDUCIBLE_LOOP rather than
+just the no longer relevant EDGE_TRUE_VALUE and EDGE_FALSE_VALUE flags.
+
+	PR middle-end/125156
+	* tree-cfgcleanup.cc (cleanup_control_expr_graph): Clear
+	EDGE_TRUE_VALUE and EDGE_FALSE_VALUE edge flags only.
+
+	* gcc.dg/torture/pr125156.c: New testcase.
+
+(cherry picked from commit 7b804275b251cabc9699717713f3870b89ab3395)

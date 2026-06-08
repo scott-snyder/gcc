@@ -1,0 +1,13 @@
+Bottom: 0db6bccfa7399b901a748a9be85bfba2d817a456
+Top:    c962730323c9dfd9b10269ed892ff0f762e156b5
+Author: Javier Miranda <miranda@adacore.com>
+Date:   2026-05-28 15:50:10 +0200
+
+ada: Unsupported C++ constructor call in array aggregate
+
+This patch adds support for C++ constructor calls in array aggregates.
+
+gcc/ada/ChangeLog:
+
+	* exp_ch5.adb (Expand_N_Assignment_Statement): Handle internally
+	generated initialization invoking a C++ constructor.

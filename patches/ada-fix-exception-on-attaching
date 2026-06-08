@@ -1,0 +1,16 @@
+Bottom: c394c95e33014736bf082a619038c745c1d2ade3
+Top:    b907b679ea19dcbe89fdd2282089c551e7339eac
+Author: Ronan Desplanques <desplanques@adacore.com>
+Date:   2026-05-28 15:56:34 +0200
+
+ada: Fix exception on attaching non-handler procedure
+
+Before this patch, the program error raised when Attach_Handler was
+called on a procedure without Interrupt_Handler specified was
+accompanied by a message that related to a completely different error.
+This patch fixes this.
+
+gcc/ada/ChangeLog:
+
+	* libgnarl/s-interr.adb (Unprotected_Exchange_Handler): Fix
+	exception message.

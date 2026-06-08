@@ -1,0 +1,23 @@
+Bottom: 9b016241c3c7bfdbba9a436eb4d75abbb1e6c356
+Top:    45d1893cf88d36b873442bcbe474fae762922bca
+Author: Jonathan Wakely <jwakely@redhat.com>
+Date:   2026-05-19 09:43:34 +0100
+
+libstdc++: Make chrono::parse fail for bad %z [PR125369]
+
+The chrono parsing code failed to check for errors when parsing input to
+match %z. The expected input is [+-]hh[mm] but if we read less than two
+valid digits for the hh or mm parts we didn't set failbit in the stream,
+and used the -1 error values returned for each bad digit in the offset
+value. This resulted in a "successful" parse that produced a value like
+-11h or -11min for the time zone offset.
+
+libstdc++-v3/ChangeLog:
+
+	PR libstdc++/125369
+	* include/bits/chrono_io.h (__detail::_Parser::operator()):
+	Check for errors when parsing digits for a %z format.
+	* testsuite/std/time/parse/125369.cc: New test.
+
+Reviewed-by: Tomasz Kamiński <tkaminsk@redhat.com>
+(cherry picked from commit 11a1cf805aac7b7db21bd2ea6cc22a69f5aa92f9)

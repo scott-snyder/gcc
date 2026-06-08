@@ -1,0 +1,15 @@
+Bottom: d6762049e27aec721cc684c461c7b19a43be806a
+Top:    d2e55c4264ee439b10ecb1e7bde6d06841814cd9
+Author: Steve Baird <baird@adacore.com>
+Date:   2026-05-28 17:37:16 +0200
+
+ada: Compiler hangs on a semantically incorrect program.
+
+A homonyms list should be acyclic. Do not introduce a cycle in an error case.
+
+gcc/ada/ChangeLog:
+
+	* sem_ch6.adb (Install_Entity): If the entity to be installed is
+	already installed, assert that an error has already been flagged
+	and then return without introducing a cycle in the entity's
+	Homonyms list.

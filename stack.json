@@ -1,32 +1,889 @@
 {
   "version": 5,
-  "prev": "cc5be853a1818e20a6d911e5fe24dc3c94999f79",
+  "prev": "ccb16b63644304e387a45f3517de81dbfee13188",
   "head": "f1d3777f92d66e1d592143df5bf9e7fea5de8999",
   "applied": [
+    "daily-bump",
+    "ginclude-avoid-redefining",
+    "ada-fix-build-failure-for-32",
+    "daily-bump-1",
+    "gcc-doc-clarify-warning-for",
+    "daily-bump-2",
+    "i386-avoid-splitting-16-32-bit",
+    "libstdc-do-not-assume-urbg",
+    "libstdc-make-std-unique_ptr",
+    "libstdc-fix-mainpage.html-link",
+    "update-gcc-de.po",
+    "d-internal-compiler-error-in",
+    "daily-bump-3",
+    "x86-enable",
+    "loongarch-fix-ice-caused-by",
+    "or1k-allow-simode-for",
+    "c-modules-false-positive",
+    "c-reflection-rewrite-and",
+    "daily-bump-4",
+    "c-reflection-ice-with-bases_of",
+    "c-reflection-odr-used-inline",
+    "daily-bump-5",
+    "tree-optimization-125025-ice",
+    "middle-end-125146-fold_stmt",
+    "revert-tree-optimization",
+    "tree-optimization-125153",
+    "tree-optimization-125185-fix",
+    "testsuite-munge-absolute-paths",
+    "daily-bump-6",
+    "daily-bump-7",
+    "ada-fix-image-for-derived",
+    "daily-bump-8",
+    "s390-fix-dealing-with-hf",
+    "mingw-ensure-symbols-are",
+    "daily-bump-9",
+    "match.pd-rearrange-vce-bfr",
+    "c-reflection-fixes-for",
+    "testsuite-fix-reflect",
+    "c-fix-ice-with-invalid-targ",
+    "c-wzero-as-null-pointer",
+    "daily-bump-10",
+    "loongarch-allow-printing",
+    "loongarch-harden-ssp-canary",
+    "c-reflection-overzealous",
+    "fortran-fix-namelist-read-for",
+    "fortran-fix-automatic",
+    "fortran-only-pass-the-block",
+    "fortran-add-bounds-checking",
+    "daily-bump-11",
+    "c-reflection-vs",
+    "c-fix-up-extract_ref-pr125111",
+    "c-don-t-check-for-consteval",
+    "avr-target-125194-make-mno",
+    "pr124316-fix-ptwrite-assembler",
+    "daily-bump-12",
+    "c-reflection-undeduced-auto",
+    "c-constexpr-nested-empty",
+    "i386-fix-up-minmax-mode-3_4",
+    "testsuite-scan-for-case",
+    "scev-sign-extend-step-in",
+    "pr124532-reset-musttail",
+    "x86-64-use-r11-for-drap",
+    "daily-bump-13",
+    "libstdc-remove-trailing",
+    "libstdc-update-tzdata-to-2026a",
+    "libstdc-make-configure-check",
+    "daily-bump-14",
+    "daily-bump-15",
+    "update-gcc-sv.po",
+    "libstdc-move-std-bitset-test",
+    "daily-bump-16",
+    "fix-masm-ptwrite-again",
+    "fortran-use-internal-names-for",
+    "x86-don-t-inline-memmove-for",
+    "x86-don-t-inline-cold-memmove",
+    "libstdc-constrain-tuple-tuple",
+    "libstdc-add-call-to",
+    "libstdc-make-chrono-parse-fail",
+    "libstdc-reduce-iterations-in",
+    "libstdc-update-tzdata-to-2026b",
+    "daily-bump-17",
+    "pr-fortran-115260-fix-data",
+    "c-improve-reflect_expr",
+    "fix-up-some-typos-pr125348",
+    "i386-fix-up-peephole2s-with",
+    "daily-bump-18",
+    "riscv-fix-ssp-assembly-with",
+    "pr-fortran-106546-inline",
+    "libstdc-make-is_exhaustive",
+    "libstdc-fix-incorrect-move-in",
+    "libstdc-fix-recent-std",
+    "daily-bump-19",
+    "loongarch-fix-missing-plugin",
+    "fortran-invoke.texi-document",
+    "fortran-fix-texi-and-comment",
+    "daily-bump-20",
+    "c-this-capture-in-template",
+    "c-defaulted-ctor-vs-template",
+    "fortran-fix-ice-in-allocatable",
+    "daily-bump-21",
+    "daily-bump-22",
+    "avr-target-125409-add-fixed",
+    "daily-bump-23",
+    "aarch64-move",
+    "c-reflection-ice-when",
+    "daily-bump-24",
+    "i386-disable-use_gather_2parts",
+    "libstdc-fix-optional-for",
+    "daily-bump-25",
+    "sra-fix",
+    "ada-fix-typo-in-head-comment",
+    "ada-minor-comment-fixes",
+    "ada-fix-spurious-range-check",
+    "ada-make-finally-a-non",
+    "ada-enable-checks-during",
+    "ada-handle-call-to-c",
+    "ada-fix-endless-loop-on",
+    "ada-handle-call-to-c-1",
+    "ada-fix-incorrect-finalization",
+    "ada-unsupported-c-constructor",
+    "ada-spurious-error-on-formals",
+    "ada-fix-crash-on-declare",
+    "ada-formal-function-default",
+    "ada-update-references-to",
+    "ada-fix-different-img-and",
+    "ada-rename",
+    "ada-fix-crash-on-equality-of",
+    "ada-unsigned_base_range-aspect",
+    "ada-fix-exception-on-attaching",
+    "ada-boolean-flag-for",
+    "ada-parsing-error-on-declare",
+    "ada-deep-delta-aggregates",
+    "ada-minor-comment-and",
+    "ada-fix-wrong-comments",
+    "ada-align-vxworks-version-of",
+    "ada-fix-recursion-calls-in",
+    "ada-put_image",
+    "ada-fix-long-standing-issue",
+    "ada-fix-crash-evaluating-class",
+    "ada-crash-when-using-address",
+    "ada-fix-freezing-of-nested",
+    "ada-fix-spurious-discriminant",
+    "ada-adjust-constrained-for",
+    "ada-crash-on-wrong-renaming-of",
+    "ada-compiler-hangs-on-a",
+    "ada-fix-unresolved-symbols",
+    "ada-fix-casing-of-reserved",
+    "ada-fix-bogus-visibility-error",
+    "ada-reject-non-primitive",
+    "ada-fix-assertion-failure-for",
+    "ada-fix-handling-of-qualified",
+    "ada-fix-iterator-for-iterable",
+    "ada-align-the-alternate-stack",
+    "c-fix-infinite-looping-with",
+    "daily-bump-26",
+    "ada-suppress-warning-about",
+    "ada-fix-restructuredtext",
+    "ada-inheritance-of-pragma",
+    "ada-fix-assertion-failure-on",
+    "ada-suppress-warning-about-1",
+    "ada-suppress-warning-for",
+    "ada-fix-bug-when-reading",
+    "daily-bump-27",
+    "fortran-fix-ice-with-procedure",
+    "daily-bump-28",
+    "risc-v-remove-interleaved",
+    "daily-bump-29",
+    "i386-disable-setcc.zu",
+    "arm-fix-mve-load-store-with",
+    "hppa-fix-clear_cache-pattern",
+    "testsuite-arm-adjust-inline",
+    "c-fix-up-handling-of-name",
+    "c-don-t-ice-in",
+    "c-don-t-ice-on-the-static",
+    "fortran-checking-of-passed",
+    "daily-bump-30",
+    "middle-end-125156-preserve",
+    "tree-optimization-125250-lim",
+    "tree-optimization-125250-ub-in",
+    "ada-improve-error-message-for",
+    "ada-fix-indentation-checks",
+    "ada-fix-missing-dispatching",
+    "ada-linker_section-not",
+    "ada-fix-scalar_storage_order",
+    "ada-add-warning-for-too-large",
+    "ada-reject-misalignment-of",
+    "ada-adjust-testcase-after",
+    "pr-target-122827-aarch64-treat",
+    "aarch64-adjust-vectorizer",
+    "cfgrtl-forbid-forwarder-blocks",
+    "daily-bump-31",
+    "c-unchecked-a-op-b-constraint",
+    "c-non-dep-cmp-op-rewritten",
+    "libstdc-remove-trailing-1",
+    "libstdc-fix-suboptimal",
+    "libstdc-implement-p3567r2",
+    "libstdc-fix-availability-of",
+    "libstdc-adjust-flat_set-swap",
+    "ada-fix-bogus-validity-check",
+    "ada-fix-unbalanced-parens-in",
+    "ada-disable-a-couple-of-static",
+    "ada-fix-finalize-address-for",
+    "c-modules-some-dependent-adl",
+    "c-modules-disable-dependent",
+    "i386-fix-up-predicates-on",
+    "ada-reject-structural",
+    "ada-avoid-suspicious-index",
+    "ada-change-constraint_error",
+    "ada-fix-extra-formal-mismatch",
+    "ada-robustify-error-recovery",
+    "gitignore-additions",
+    "makefile-addition",
+    "unique_ptr-warning",
+    "name-lookup-plugin-extensions"
+  ],
+  "unapplied": [
     "gitignore",
     "make",
     "unique_warning",
     "name-lookup"
   ],
-  "unapplied": [],
   "hidden": [
     "cling"
   ],
   "patches": {
+    "aarch64-adjust-vectorizer": {
+      "oid": "44e267cf138447324c3bd06d214ce40b970e8389"
+    },
+    "aarch64-move": {
+      "oid": "72010b551750e4846e67203e314866b1a63b8e4c"
+    },
+    "ada-add-warning-for-too-large": {
+      "oid": "ff836b51707778da0b99587426ba2a3fc0843f05"
+    },
+    "ada-adjust-constrained-for": {
+      "oid": "f466f96189b88df74d0f1fcac17b4fb0371aca0b"
+    },
+    "ada-adjust-testcase-after": {
+      "oid": "7c5d42d7ee9d1bcec9fed3919fcbccda092c7bf8"
+    },
+    "ada-align-the-alternate-stack": {
+      "oid": "8ad422949b8f49c087fadfafe8d8a49b18605491"
+    },
+    "ada-align-vxworks-version-of": {
+      "oid": "a10cacb164d0f941120157f101a6505b1e0b80ba"
+    },
+    "ada-avoid-suspicious-index": {
+      "oid": "8f47c4bd05ebe1db724f08d7358c5acfff22cb9a"
+    },
+    "ada-boolean-flag-for": {
+      "oid": "073a51b03ab076928878b1093d403fd1f7621b81"
+    },
+    "ada-change-constraint_error": {
+      "oid": "5d7390387766cdc36dbf3e5fe89075c256975e31"
+    },
+    "ada-compiler-hangs-on-a": {
+      "oid": "cfc57c702abbc375f0869ae42632be31eacfa161"
+    },
+    "ada-crash-on-wrong-renaming-of": {
+      "oid": "f4261dc6161396b5b744e03fbae61bdd0e8c9924"
+    },
+    "ada-crash-when-using-address": {
+      "oid": "54594175e990e9a7e49b23a8c7453b1399f3ef4e"
+    },
+    "ada-deep-delta-aggregates": {
+      "oid": "b41bfa4cb3e1bd761d0c52b0aad9777ef9ac7f18"
+    },
+    "ada-disable-a-couple-of-static": {
+      "oid": "59f95ea220e2c8bf0ccd11227e63db82c4b37a1c"
+    },
+    "ada-enable-checks-during": {
+      "oid": "20a59cd8d305540113643c1f8609aae9032d4e4f"
+    },
+    "ada-fix-assertion-failure-for": {
+      "oid": "728a4ed27f13f00573d5907b2741d94f4d617c8c"
+    },
+    "ada-fix-assertion-failure-on": {
+      "oid": "908bb8e723d2193fb0b2536027cba0268effd504"
+    },
+    "ada-fix-bogus-validity-check": {
+      "oid": "b0a85ce055ecb21afd4491b8d1a5da521a81a4bf"
+    },
+    "ada-fix-bogus-visibility-error": {
+      "oid": "504c53356bbca5c813aafbca2b79daa037b47a72"
+    },
+    "ada-fix-bug-when-reading": {
+      "oid": "3a08e8e9391bece23402dcfd1e3bbe88175b3d6d"
+    },
+    "ada-fix-build-failure-for-32": {
+      "oid": "1384c626574250f5499b11679f4da38d89fcc9c9"
+    },
+    "ada-fix-casing-of-reserved": {
+      "oid": "641ff83897203bf181dc58219abbb12a916deb7a"
+    },
+    "ada-fix-crash-evaluating-class": {
+      "oid": "4b21fdfc7ce65281d999b1fa48de087e94c7be0a"
+    },
+    "ada-fix-crash-on-declare": {
+      "oid": "430e38500141d247527026b1a1742a4048c9e554"
+    },
+    "ada-fix-crash-on-equality-of": {
+      "oid": "f043803dea58609d2d8a75b1d861b939aeb9f86e"
+    },
+    "ada-fix-different-img-and": {
+      "oid": "1a83eb97fbef42e3a04d6575dd82cbbe9445b04e"
+    },
+    "ada-fix-endless-loop-on": {
+      "oid": "92a5e7595d6e81f22cadb4ea1b8dc120d6e86ec8"
+    },
+    "ada-fix-exception-on-attaching": {
+      "oid": "24640ef86eaef114c59cc66fa283ce39c960a4f8"
+    },
+    "ada-fix-extra-formal-mismatch": {
+      "oid": "ae603c3d80a3cb1c2fe93d7d979a4c2b305c21a7"
+    },
+    "ada-fix-finalize-address-for": {
+      "oid": "865f86e9c65e364fbb0310d744395659b3ed3506"
+    },
+    "ada-fix-freezing-of-nested": {
+      "oid": "69e04cc79481edcbde4cb2faccf0d8ae4f798b21"
+    },
+    "ada-fix-handling-of-qualified": {
+      "oid": "126a764bf2c13a41b84aa71f8952f17e7f5b09e2"
+    },
+    "ada-fix-image-for-derived": {
+      "oid": "4c0a478aa889522e9b6be889fbcefe8ba649194f"
+    },
+    "ada-fix-incorrect-finalization": {
+      "oid": "bee720e9cc76c3d3e4d95d8a6f000c01a2803fe9"
+    },
+    "ada-fix-indentation-checks": {
+      "oid": "2f147406f399d3ba295fd31aa12d16865329c7d3"
+    },
+    "ada-fix-iterator-for-iterable": {
+      "oid": "28ed4099755f8359c4be7caa682158fc87118cd8"
+    },
+    "ada-fix-long-standing-issue": {
+      "oid": "98b51d3dc2cf42cdb37ca2119bbce59ba3f30dd2"
+    },
+    "ada-fix-missing-dispatching": {
+      "oid": "b0fdf6f560bd7ad8fea92458e7dfa577bae41c11"
+    },
+    "ada-fix-recursion-calls-in": {
+      "oid": "808c661e0293ae84c75973641f670ef4d8c1d1bc"
+    },
+    "ada-fix-restructuredtext": {
+      "oid": "ab5ec7d5dfbd92ef304eaad98409311b8c921d0a"
+    },
+    "ada-fix-scalar_storage_order": {
+      "oid": "8d275a9d12418f2e10e3d5df2a870dd59cc7c70b"
+    },
+    "ada-fix-spurious-discriminant": {
+      "oid": "28e9236a4ae0543469f407858e4c157ae55f97d4"
+    },
+    "ada-fix-spurious-range-check": {
+      "oid": "1cbf6f23b304a26c03b1521d028efae7e8acd1b1"
+    },
+    "ada-fix-typo-in-head-comment": {
+      "oid": "9112d109c297c4e0ee0eba151d2d3cbd53fbe38e"
+    },
+    "ada-fix-unbalanced-parens-in": {
+      "oid": "f5baa4dc0b6cd280b8f7f5757b7dfacb842aa075"
+    },
+    "ada-fix-unresolved-symbols": {
+      "oid": "d0ad6a3b85f1b522ba98fc0df16cf1f3ad22fd08"
+    },
+    "ada-fix-wrong-comments": {
+      "oid": "19f16a468143046b77691f75d5859abf6ece2e69"
+    },
+    "ada-formal-function-default": {
+      "oid": "b025cb6ac05a3843217a943c7b78447a7d9f771c"
+    },
+    "ada-handle-call-to-c": {
+      "oid": "5f47d76bc9b3fa60a37aa4424d8cd3ac308435d8"
+    },
+    "ada-handle-call-to-c-1": {
+      "oid": "0ea1e40f4df8505315c70a529a32660ce0385550"
+    },
+    "ada-improve-error-message-for": {
+      "oid": "8b2c93cb5fa3892f55673f579f5d422fcba49aa2"
+    },
+    "ada-inheritance-of-pragma": {
+      "oid": "4009ccbec618e5ac3c7a54708a5eeb076831ce87"
+    },
+    "ada-linker_section-not": {
+      "oid": "869acc9462b8c22e3a9c0b2d2ff287397fad704d"
+    },
+    "ada-make-finally-a-non": {
+      "oid": "d0aa904d265a223f53c5aec551d129c55dc33bd4"
+    },
+    "ada-minor-comment-and": {
+      "oid": "5d1ef50d12ffec13da8e0fb4b01d59b5ccc75c52"
+    },
+    "ada-minor-comment-fixes": {
+      "oid": "ea04757869a675bd2d0b9fd67d901dbc323af65e"
+    },
+    "ada-parsing-error-on-declare": {
+      "oid": "b1665ceab362fafb0322e201261078eedb9421ec"
+    },
+    "ada-put_image": {
+      "oid": "173934882f0d04edb87c5b86e724dd869669ba08"
+    },
+    "ada-reject-misalignment-of": {
+      "oid": "b014177b410fe183e7ff2d05bd436c5d7a4a3916"
+    },
+    "ada-reject-non-primitive": {
+      "oid": "faca90cb58c209c21c54bb86305f5a3c39e2dbbd"
+    },
+    "ada-reject-structural": {
+      "oid": "11487d9fb43902b1c36305e03e6ce0a0dd1868d8"
+    },
+    "ada-rename": {
+      "oid": "2793b5188b3cbc220e033559f596095a207d4be0"
+    },
+    "ada-robustify-error-recovery": {
+      "oid": "3b762dc6f04bf0f8613d7065267c6f2759330a61"
+    },
+    "ada-spurious-error-on-formals": {
+      "oid": "b285704c459d179906ce6eff802457a5bd673fbb"
+    },
+    "ada-suppress-warning-about": {
+      "oid": "52be9c63f8f05e648117e7bdb28beee27566a12a"
+    },
+    "ada-suppress-warning-about-1": {
+      "oid": "a2a400aca24fc13da3628d0cd871512ca4e92241"
+    },
+    "ada-suppress-warning-for": {
+      "oid": "0d47252de16a026df2cf42076f225e1a940e4cac"
+    },
+    "ada-unsigned_base_range-aspect": {
+      "oid": "1e9e21b5ac8e184175947ebb5564c3b2407c7c26"
+    },
+    "ada-unsupported-c-constructor": {
+      "oid": "898335111604872d7b5634bf631c10ac3cd88786"
+    },
+    "ada-update-references-to": {
+      "oid": "e34feea36c6a104c8ec24f637bed1be4f909b62e"
+    },
+    "arm-fix-mve-load-store-with": {
+      "oid": "4da5ab8085e1f0c0e23c4c567eb99b84880e795c"
+    },
+    "avr-target-125194-make-mno": {
+      "oid": "30e1fbb1cc71bb0662095e868febeaea79d50064"
+    },
+    "avr-target-125409-add-fixed": {
+      "oid": "580bb9d1fd4960312d8bd0c4746ddff5106b53f3"
+    },
+    "c-constexpr-nested-empty": {
+      "oid": "3bcd7855c8fd64282d044684db8b3c7056d7d379"
+    },
+    "c-defaulted-ctor-vs-template": {
+      "oid": "a7421d94bbe7a3c673187ffb4e62e8e1926c8c7b"
+    },
+    "c-don-t-check-for-consteval": {
+      "oid": "c53fce1d43d1629e5f5426efbf4ac1c0ce4c3c84"
+    },
+    "c-don-t-ice-in": {
+      "oid": "7fbdd41b9f0b8a235f3902b42773545945dfcd8e"
+    },
+    "c-don-t-ice-on-the-static": {
+      "oid": "a880082f559dcc0d8c3bfd6c60e38cb3151eb0d9"
+    },
+    "c-fix-ice-with-invalid-targ": {
+      "oid": "547f09d1ea1ac4538b998d5d15aac0b9f08cbcbb"
+    },
+    "c-fix-infinite-looping-with": {
+      "oid": "6e10ec0cd82b7611b792e80eee2bd1f24b603d00"
+    },
+    "c-fix-up-extract_ref-pr125111": {
+      "oid": "38dc98d81ed0d673d648031732f84f807ce24eb3"
+    },
+    "c-fix-up-handling-of-name": {
+      "oid": "58d805dc29e883bc41b9e14e518a1c88c5a186d3"
+    },
+    "c-improve-reflect_expr": {
+      "oid": "2065297fd2c5f90859efc113c08edd168a79a56d"
+    },
+    "c-modules-disable-dependent": {
+      "oid": "d0c90c0034fcb526411a841b269a647c2690ba04"
+    },
+    "c-modules-false-positive": {
+      "oid": "ee0671c1bd40f8009705aaab06858fd84f471d06"
+    },
+    "c-modules-some-dependent-adl": {
+      "oid": "c9ada737353ff6ea35766ed4f747edbd732ab5ea"
+    },
+    "c-non-dep-cmp-op-rewritten": {
+      "oid": "6eaecfb5923306e46ab0baafaf41f56f73dc685e"
+    },
+    "c-reflection-fixes-for": {
+      "oid": "f4baf6313b75bb43ae265b12211619273e61ce35"
+    },
+    "c-reflection-ice-when": {
+      "oid": "c51f663f7f38702806c97afe74203a71233c8383"
+    },
+    "c-reflection-ice-with-bases_of": {
+      "oid": "0aca4be8913d4aee1adda2e49e971afffdf03f61"
+    },
+    "c-reflection-odr-used-inline": {
+      "oid": "3058891d5c6f114d86a9a8c87fd52f202decff53"
+    },
+    "c-reflection-overzealous": {
+      "oid": "ce1e520ea349ffe18e3bd80ec79029f49efd1984"
+    },
+    "c-reflection-rewrite-and": {
+      "oid": "64da98bd33730cb961f5543a9eed2cc160d0f387"
+    },
+    "c-reflection-undeduced-auto": {
+      "oid": "e1396e44961be4856cdd91782d73b45014a4b276"
+    },
+    "c-reflection-vs": {
+      "oid": "5e375a47bc7bfd8d97318e23c689487ed936041b"
+    },
+    "c-this-capture-in-template": {
+      "oid": "058c68a524e2b9fd4e35fd45f73f49555cb59a43"
+    },
+    "c-unchecked-a-op-b-constraint": {
+      "oid": "85ba6b0eb100999a3e34a7731fc5977a139f117e"
+    },
+    "c-wzero-as-null-pointer": {
+      "oid": "882ec218ac1330cfada7266a1df06f626a2c0781"
+    },
+    "cfgrtl-forbid-forwarder-blocks": {
+      "oid": "7c9a0cfc58cdc69d9e5239e8c81c4161dce8a73e"
+    },
     "cling": {
       "oid": "5d56a758efa3846ccf7cdeed7dbcbf3601945b22"
+    },
+    "d-internal-compiler-error-in": {
+      "oid": "80725c5d93b5100feb044f41291fd765b0a8f97d"
+    },
+    "daily-bump": {
+      "oid": "ea30dae18a686d3667f42db65ebf65ac174d630d"
+    },
+    "daily-bump-1": {
+      "oid": "342a3f263d16ee79fabbf3a1011c2288c15b2c8a"
+    },
+    "daily-bump-10": {
+      "oid": "278a600c27ff9bd4b5f5b5ee9a1d741be6706b97"
+    },
+    "daily-bump-11": {
+      "oid": "4bf513f94ee63a6729a061e299343fcaaa3dd0b3"
+    },
+    "daily-bump-12": {
+      "oid": "33ecb9582d35c2e36f1bda51f99c3b9271dbc7ff"
+    },
+    "daily-bump-13": {
+      "oid": "9af4ba681929cba6e9d376b9965ab8a6fb718d1a"
+    },
+    "daily-bump-14": {
+      "oid": "93f50a01c85062d86a12fd0c1ecf0ca0db69dd01"
+    },
+    "daily-bump-15": {
+      "oid": "dfb73a574e4f0280c53161f26208e620d40b3d20"
+    },
+    "daily-bump-16": {
+      "oid": "9775944bcc1d401aa39848d66d03f0b724a6d2ea"
+    },
+    "daily-bump-17": {
+      "oid": "7afc399fb5455d2c47727201248e7c823353a8be"
+    },
+    "daily-bump-18": {
+      "oid": "7cb26089d3a969d4abd2163b5d229e5e4e46216e"
+    },
+    "daily-bump-19": {
+      "oid": "23087e5d504720af56468089234df13e812ccf6a"
+    },
+    "daily-bump-2": {
+      "oid": "eceae899921af7a73df7c6ae697dcd9d2de1980e"
+    },
+    "daily-bump-20": {
+      "oid": "e16feb29c9f329e8a810d47ef3261458265ba016"
+    },
+    "daily-bump-21": {
+      "oid": "f18809c280e8050ede2d7ef8a84f08d69104a1d2"
+    },
+    "daily-bump-22": {
+      "oid": "59ef316d51f6261e95ce11bf6464daa2e71b3364"
+    },
+    "daily-bump-23": {
+      "oid": "7528cd740b4e8b46b82bd9a36d66041189677422"
+    },
+    "daily-bump-24": {
+      "oid": "102441e199ac0ac3e7359d64b7f4eeca6e7010ba"
+    },
+    "daily-bump-25": {
+      "oid": "bd18f6c4a6adcd63253f200f7f63377583629916"
+    },
+    "daily-bump-26": {
+      "oid": "4489f67b9c3061327e7c3286e7d48e9b86930ed7"
+    },
+    "daily-bump-27": {
+      "oid": "40874363121fc9ae3a1f1e2712b84208dfb00a30"
+    },
+    "daily-bump-28": {
+      "oid": "fff705220e9d7e618b8147734f7a46876ca4e63e"
+    },
+    "daily-bump-29": {
+      "oid": "b2d5cd44634b4ea99710d8d383322abd1eebb4ad"
+    },
+    "daily-bump-3": {
+      "oid": "321832daa7e1c8e9452c811b659cd66b459fdec2"
+    },
+    "daily-bump-30": {
+      "oid": "af55e8a7a457e38f0a303615790579eaddb0cb00"
+    },
+    "daily-bump-31": {
+      "oid": "4a630880c6c9ece229b7d98712fbbc1aee149a7b"
+    },
+    "daily-bump-4": {
+      "oid": "66c74927fcee89fc2ae67cae00065b0c2cf093ea"
+    },
+    "daily-bump-5": {
+      "oid": "9cfad25b7c3d350934567b50b331be0b1d3fe93a"
+    },
+    "daily-bump-6": {
+      "oid": "a24661a0d900d563359bba966c47869e2455dfee"
+    },
+    "daily-bump-7": {
+      "oid": "a516b8e6d13142d06dbd3345de0a6e1707102718"
+    },
+    "daily-bump-8": {
+      "oid": "5ae37992d40c5c9b78dec2ec21c460551de7fd2a"
+    },
+    "daily-bump-9": {
+      "oid": "7761d6d7b2746756b3c953bd07ea23423c3047cd"
+    },
+    "fix-masm-ptwrite-again": {
+      "oid": "fc5f0a798de64bd132f5493ca6ff51942ece41d6"
+    },
+    "fix-up-some-typos-pr125348": {
+      "oid": "2903d5c28f1a87d4c536cb98d958f30809e54fdd"
+    },
+    "fortran-add-bounds-checking": {
+      "oid": "6589f31a914e75161c0e098ec3e129d9b8c6011a"
+    },
+    "fortran-checking-of-passed": {
+      "oid": "3968d5fb552fbd2e0687a20e8221e4e08d49da04"
+    },
+    "fortran-fix-automatic": {
+      "oid": "ef03d3cfb45e0d75c137223c805ad75a3b7e319d"
+    },
+    "fortran-fix-ice-in-allocatable": {
+      "oid": "c8ea9199ba0a65eb591557632f86a249e3a3f117"
+    },
+    "fortran-fix-ice-with-procedure": {
+      "oid": "759b60830e3c3ac85a3484be3e94647ead268239"
+    },
+    "fortran-fix-namelist-read-for": {
+      "oid": "efd571dbbe7689ea7b2b6d294ef05dd5ea21f4b3"
+    },
+    "fortran-fix-texi-and-comment": {
+      "oid": "09d0ab8ff78944cc7bc388592d6d37d0caf69df4"
+    },
+    "fortran-invoke.texi-document": {
+      "oid": "883bcdbd3daf3d623c04c89a1f71e6c1e1c71b64"
+    },
+    "fortran-only-pass-the-block": {
+      "oid": "c5daf838d19adc39dab9601e996cb4ec08dedda5"
+    },
+    "fortran-use-internal-names-for": {
+      "oid": "21571d265523e9ab8bca865426d3c62e22a3bff8"
+    },
+    "gcc-doc-clarify-warning-for": {
+      "oid": "3ddd3407b1d0a0f49a606ea95d5dd190dd6e2d31"
+    },
+    "ginclude-avoid-redefining": {
+      "oid": "6b0a87143a7a9d302122059e889ee00cd5597da4"
     },
     "gitignore": {
       "oid": "08711d41a335591aa895326988b7825b501b77e8"
     },
+    "gitignore-additions": {
+      "oid": "4b8a526f258c636a53e70983aa4b6b8124c64117"
+    },
+    "hppa-fix-clear_cache-pattern": {
+      "oid": "f2e3994b4001f14d71cd8711cc74f7899ef0fd77"
+    },
+    "i386-avoid-splitting-16-32-bit": {
+      "oid": "007bef7aabcdc00e59358c92f7e2be3b0a227977"
+    },
+    "i386-disable-setcc.zu": {
+      "oid": "59d8f303ece06543266679adba1e31471ae6b429"
+    },
+    "i386-disable-use_gather_2parts": {
+      "oid": "ff4fa4dfc43d8a0a0b5adc4c11424bfa26b72e98"
+    },
+    "i386-fix-up-minmax-mode-3_4": {
+      "oid": "d10ef83766fc886bb76c1aadae2e5dd760e155f0"
+    },
+    "i386-fix-up-peephole2s-with": {
+      "oid": "05e4bdd9390ce456301f007dd51baac29b07359f"
+    },
+    "i386-fix-up-predicates-on": {
+      "oid": "0edae1124d2b83f579b118eb672c35f1fa291295"
+    },
+    "libstdc-add-call-to": {
+      "oid": "f7deb63faee74a04046ce02fd47b90a02bf8d216"
+    },
+    "libstdc-adjust-flat_set-swap": {
+      "oid": "3297bc3a2440a71f02723ee87eec9b2232991ea5"
+    },
+    "libstdc-constrain-tuple-tuple": {
+      "oid": "c71767a088991174fd7197a3eb29eee6bc35bdec"
+    },
+    "libstdc-do-not-assume-urbg": {
+      "oid": "0a19c6cbabd60737967df931f9455c800630faff"
+    },
+    "libstdc-fix-availability-of": {
+      "oid": "9e64aa0ab2302ba16b9884957929609cd2742c55"
+    },
+    "libstdc-fix-incorrect-move-in": {
+      "oid": "f7e3e2881412f1f80bdeb8303ab20fc8f84dda3e"
+    },
+    "libstdc-fix-mainpage.html-link": {
+      "oid": "25925f2a16c7d0f435867b512f904334760eac29"
+    },
+    "libstdc-fix-optional-for": {
+      "oid": "ca5c9ec549009b95cc6a322db3ee10b3fed377e7"
+    },
+    "libstdc-fix-recent-std": {
+      "oid": "92f550b49b3ab4c9b7b06222d71b2f2c10843657"
+    },
+    "libstdc-fix-suboptimal": {
+      "oid": "a44795c005db8f55dc0272e97e688642477f3034"
+    },
+    "libstdc-implement-p3567r2": {
+      "oid": "6d39e1b4e860ab2b98375857635a5176f6d224cc"
+    },
+    "libstdc-make-chrono-parse-fail": {
+      "oid": "e6933425adfe62fd9bd89a195d06318c5abc3697"
+    },
+    "libstdc-make-configure-check": {
+      "oid": "0fba51e8f39b245a3c0c2b75dad2619ed749f320"
+    },
+    "libstdc-make-is_exhaustive": {
+      "oid": "b7ac3d622afb2218d7f21a4c53ad5eda09d34d63"
+    },
+    "libstdc-make-std-unique_ptr": {
+      "oid": "2a0f7d010e38e06c479ab37caf012509eae8e7d2"
+    },
+    "libstdc-move-std-bitset-test": {
+      "oid": "c4175e24c96ed97e617da96cc9434802cbaf1742"
+    },
+    "libstdc-reduce-iterations-in": {
+      "oid": "40e11138dbfbf1a155372f737bf41358b3cb7d70"
+    },
+    "libstdc-remove-trailing": {
+      "oid": "44c934ad21e98ef847677f3e345cdb2115f26658"
+    },
+    "libstdc-remove-trailing-1": {
+      "oid": "e76b9d0fd2c5cae4b1b34941c41d42848500c913"
+    },
+    "libstdc-update-tzdata-to-2026a": {
+      "oid": "0db91bf35313206a6d6f4da91d5a9b365ff1eb14"
+    },
+    "libstdc-update-tzdata-to-2026b": {
+      "oid": "ac8ce19a1ad8914dd7ca362dcb4caf17776935e4"
+    },
+    "loongarch-allow-printing": {
+      "oid": "130042c7c70664cba644ef9bc9a1bf7a04c83727"
+    },
+    "loongarch-fix-ice-caused-by": {
+      "oid": "6122c67069b9a17a7e384ae91a0995bf4ccc9200"
+    },
+    "loongarch-fix-missing-plugin": {
+      "oid": "7df57b3b0995562d953b0c231fa28ca8bd5df7c0"
+    },
+    "loongarch-harden-ssp-canary": {
+      "oid": "690fc9dc78a8f5845cded281ec5aebf19ec94d56"
+    },
     "make": {
       "oid": "5f544059800f1ed5b7334fbdcaf8f78771ac310e"
+    },
+    "makefile-addition": {
+      "oid": "87058caac1bf24de7bd951b9997e00c8d4b1f3a9"
+    },
+    "match.pd-rearrange-vce-bfr": {
+      "oid": "15e483f98bc4b8c65dd99bd7810029f1abf30b4b"
+    },
+    "middle-end-125146-fold_stmt": {
+      "oid": "0595867e0c239d74dea52dbceaca9726b683713a"
+    },
+    "middle-end-125156-preserve": {
+      "oid": "d4e24973be86c36709f0ddcfbf2dc0f3779ebae3"
+    },
+    "mingw-ensure-symbols-are": {
+      "oid": "51024c6ba50144a750574fc66b108f13c43d9e43"
     },
     "name-lookup": {
       "oid": "190e5e95c1bb36419fcc974f8fca17d9c8b5126b"
     },
+    "name-lookup-plugin-extensions": {
+      "oid": "f1d3777f92d66e1d592143df5bf9e7fea5de8999"
+    },
+    "or1k-allow-simode-for": {
+      "oid": "3f1812fd97467bbc69c53169c663a9c4d26c1550"
+    },
+    "pr-fortran-106546-inline": {
+      "oid": "39c84de9c616b75cb28e803a4766f85d29813330"
+    },
+    "pr-fortran-115260-fix-data": {
+      "oid": "4dee47d85a82c610c9ca071089bed4cf83ba940c"
+    },
+    "pr-target-122827-aarch64-treat": {
+      "oid": "11a33695161eca150500fe6467c62e4615244816"
+    },
+    "pr124316-fix-ptwrite-assembler": {
+      "oid": "b95c8a32f5387e360d7e867bcc8947094e8531e6"
+    },
+    "pr124532-reset-musttail": {
+      "oid": "f1306d5ead2354ed2b7d142ee13f65a980fde424"
+    },
+    "revert-tree-optimization": {
+      "oid": "e7426f3f0dfacc5c40c84eb914ecfe62557bfacd"
+    },
+    "risc-v-remove-interleaved": {
+      "oid": "a1e8830c67aa30ce986af09aea7439077d2a2520"
+    },
+    "riscv-fix-ssp-assembly-with": {
+      "oid": "be6a3d89b0ceca3dd5bb6467352a018510064730"
+    },
+    "s390-fix-dealing-with-hf": {
+      "oid": "09fe5ceba6f1ed7f1ee8fdc79a702ebff3d7d103"
+    },
+    "scev-sign-extend-step-in": {
+      "oid": "25fe4e719d0689ab7e38ddaed02c90d1b70ef138"
+    },
+    "sra-fix": {
+      "oid": "b9a8ba09bfac74e60359b04563dc1bd75cd2d5ee"
+    },
+    "testsuite-arm-adjust-inline": {
+      "oid": "96a36d783da2c7ec4125757c084d1bfc230bb60a"
+    },
+    "testsuite-fix-reflect": {
+      "oid": "f201e118d14e6a2ffeeb536dec85dbf949585419"
+    },
+    "testsuite-munge-absolute-paths": {
+      "oid": "c2ad32446c8e137c57cbb1c9c65a8b739712dd52"
+    },
+    "testsuite-scan-for-case": {
+      "oid": "cc90f6578a078383ad2ab73d60af11ea78a8705b"
+    },
+    "tree-optimization-125025-ice": {
+      "oid": "cfe5827cb0217028ca993aec0b3d916c1f514d64"
+    },
+    "tree-optimization-125153": {
+      "oid": "e0fd54b5c56f1ea6317d63feac412121b46ded8c"
+    },
+    "tree-optimization-125185-fix": {
+      "oid": "27b8544e08922d4625a4e2787bd00f36af13d12f"
+    },
+    "tree-optimization-125250-lim": {
+      "oid": "4fce81c33bd58520fa5e48f069b35950ea0a98c0"
+    },
+    "tree-optimization-125250-ub-in": {
+      "oid": "88969bd1a5a5f03c342376bc98fd25749a85c0f1"
+    },
+    "unique_ptr-warning": {
+      "oid": "9d29967d6dfb5790e603a711c8c34bfab97d4620"
+    },
     "unique_warning": {
       "oid": "b582c6affea271ed99727e3c315612ded6766b80"
+    },
+    "update-gcc-de.po": {
+      "oid": "5de41ac080f58aa652e5369728728c319a1aa660"
+    },
+    "update-gcc-sv.po": {
+      "oid": "dd7d565ae609a150a27ed928008812e55f0ce8f0"
+    },
+    "x86-64-use-r11-for-drap": {
+      "oid": "72f33b652ddfd4da1f0a9e735d103c01e073c548"
+    },
+    "x86-don-t-inline-cold-memmove": {
+      "oid": "8a8e82b7bf2618868059866482988fbf29d50b96"
+    },
+    "x86-don-t-inline-memmove-for": {
+      "oid": "174ca6b52aa29316d63a9e2cbc8cdc24e95b7fff"
+    },
+    "x86-enable": {
+      "oid": "62d3d49690fe98cc425ac4183ea07a34a1c1928d"
     }
   }
 }

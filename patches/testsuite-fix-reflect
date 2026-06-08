@@ -1,0 +1,13 @@
+Bottom: 1c285e3492cc72b155a791a1e57639b314e31a74
+Top:    0b04ba27f2b876606d984d90af511a826df30fb7
+Author: Marek Polacek <polacek@redhat.com>
+Date:   2026-05-12 11:19:54 -0400
+
+testsuite: fix reflect/bases_of5.C for -m32
+
+gcc/testsuite/ChangeLog:
+
+	* g++.dg/reflect/bases_of5.C: Use decltype (sizeof 0) instead of
+	unsigned long.
+
+(cherry picked from commit 291a8a05c4262d3a6579c2c955c7cb5787c9ea90)

@@ -1,0 +1,17 @@
+Bottom: c4d2abebf8eba125fea46a2ce15b4ee9516a944a
+Top:    2f81a16ec9afe3b98b8da2fc2c985c66067592be
+Author: Patrick Palka <ppalka@redhat.com>
+Date:   2026-05-21 10:37:34 -0400
+
+libstdc++: Fix incorrect move in flat_map::_M_try_emplace [PR125374]
+
+	PR libstdc++/125374
+
+libstdc++-v3/ChangeLog:
+
+	* include/std/flat_map (_Flat_map_impl::_M_try_emplace): Forward
+	instead of unconditionally moving __k when inserting it.
+	* testsuite/23_containers/flat_map/1.cc (test10): New test.
+
+Reviewed-by: Jonathan Wakely <jwakely@redhat.com>
+(cherry picked from commit 6d114645fa1c9831a109c8a8934685f49364818a)

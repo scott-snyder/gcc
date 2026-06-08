@@ -1,0 +1,18 @@
+Bottom: dba1e985345f5994ca61c2d55cec7526b8cb6b37
+Top:    f870533c0ff2f0f2ab8a4511674c5e7e7472df83
+Author: Eric Botcazou <ebotcazou@adacore.com>
+Date:   2026-06-06 19:05:49 +0200
+
+ada: Robustify error recovery of structural instantiation in generic formal part
+
+The previous attempt didn't address the root cause of the cascading errors,
+so this rewinds it and starts from scratch.
+
+gcc/ada/ChangeLog:
+
+	* sem_ch3.adb (Analyze_Private_Extension_Declaration): Revert latest
+	change.
+	(Find_Type_Of_Subtype_Indic): Return Any_Type if Find_Type fails to
+	resolve the type.
+	* sem_ch12.adb (Analyze_Formal_Derived_Type): Restore more specific
+	error recovery path.

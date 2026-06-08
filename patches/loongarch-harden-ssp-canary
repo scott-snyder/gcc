@@ -1,0 +1,41 @@
+Bottom: faa44a6dbc83fd9cad221959efe2b1655c7aca20
+Top:    d46b0cb532dd3facfa2b5dc31e8e558e6d39cee1
+Author: Xi Ruoyao <xry111@xry111.site>
+Date:   2026-05-13 18:08:44 +0800
+
+LoongArch: harden SSP canary set and test routines [PR 125049]
+
+Add the stack_protect_combined_{set,test} expanders to expand the
+routines as unsplitable insns which does not leave any sensitive data
+(the canary value, the canary address, and all the intermediate values
+used materializing the address) in a register.  This prevents the
+attacker from defeating SSP by probing the canary value from the
+register context or overwriting the address spilled onto the stack.
+
+	PR target/125049
+
+gcc/
+
+	* config/loongarch/predicates.md (ssp_operand): New
+	define_predicate.
+	(ssp_normal_operand): New define_predicate.
+	* config/loongarch/constraints.md (ZE): New define_constraint.
+	(ZF): New define_constraint.
+	* config/loongarch/loongarch.md (UNSPEC_SSP): New unspec.
+	(cbranch4): Add "@" to create gen_cbranch4(machine_mode, ...).
+	(@stack_protect_combined_set_normal_<mode>): New define_insn.
+	(@stack_protect_combined_set_extreme_<mode>): New define_insn.
+	(@stack_protect_combined_test_internal_<mode>): New define_insn.
+	(stack_protect_combined_set): New define_expand.
+	(stack_protect_combined_test): New define_expand.
+	* config/loongarch/loongarch-protos.h
+	(loongarch_output_asm_load_canary): Declare.
+	* config/loongarch/loongarch.cc (loongarch_print_operand): Allow
+	'v' to print d/w for DImode/SImode.
+	(loongarch_output_asm_load_canary): Implement.
+
+gcc/testsuite/
+
+	* gcc.target/loongarch/pr125049.c: New test.
+
+(cherry picked from commit 62fdbd084f7ab04cb7a97d6186ffe70acfc70f1b)

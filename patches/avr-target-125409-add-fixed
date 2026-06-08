@@ -1,0 +1,33 @@
+Bottom: 804e4b23c250b8203ef9d84d5038fefa2f1d0e46
+Top:    171e83815b0d747aa29b0a4ab27606bd3636527f
+Author: Georg-Johann Lay <avr@gjlay.de>
+Date:   2026-05-25 19:17:18 +0200
+
+AVR: target/125409 - Add fixed-point conversions to / from [u]int24_t.
+
+The test cases ran into
+
+    ld: undefined reference to `__fractunssapsi'
+    ld: undefined reference to `__fractunspsisa'
+
+etc. because the backend didn't implement these conversions.
+The worker function that outputs fixed-point conversions inline,
+avr_out_fract, is generic enough to handle 24-bit integral modes, so
+adding PSImode to the mode iterators in avr-fixed.md fixes the issue.
+
+	PR target/125409
+gcc/
+	* config/avr/avr-fixed.md (FIXED_A, FIXED_B): Add PSI to iterators.
+
+gcc/testsuite/
+	* gcc.target/avr/torture/pr125409.h: New file.
+	* gcc.target/avr/torture/pr125409-fx24-ssk.c: New test.
+	* gcc.target/avr/torture/pr125409-fx24-ssr.c: New test.
+	* gcc.target/avr/torture/pr125409-fx24-suk.c: New test.
+	* gcc.target/avr/torture/pr125409-fx24-sur.c: New test.
+	* gcc.target/avr/torture/pr125409-fx24-usk.c: New test.
+	* gcc.target/avr/torture/pr125409-fx24-usr.c: New test.
+	* gcc.target/avr/torture/pr125409-fx24-uuk.c: New test.
+	* gcc.target/avr/torture/pr125409-fx24-uur.c: New test.
+
+(cherry picked from commit 29e4b7f1100ad3dd611da6fc3314a41978c5fc25)

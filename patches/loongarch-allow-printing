@@ -1,0 +1,17 @@
+Bottom: 3c6aae87a3fa937f71c5672924a9bcccc6886c57
+Top:    faa44a6dbc83fd9cad221959efe2b1655c7aca20
+Author: Xi Ruoyao <xry111@xry111.site>
+Date:   2026-05-13 18:07:34 +0800
+
+LoongArch: Allow printing symbolic name with "%c" in inline asm
+
+The gcc.dg/ipa/pr122458.c test relies on this.  The doc says "%c" is
+for "constant operand" and I think there's no harm to consider symbolic
+name a constant operand.
+
+gcc/
+
+	* config/loongarch/loongarch.cc (loongarch_print_operand): Print
+	the symbol name for SYMBOL_REF with %c.
+
+(cherry picked from commit 363b9485ad4475bc2b20219188fba054a72f051d)

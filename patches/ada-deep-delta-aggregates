@@ -1,0 +1,20 @@
+Bottom: 0b48dbfee24836c947ea9c4070de55a41576fd89
+Top:    34002c12fd7e5fb6f9b70e1427d5a1d4ca9e8d83
+Author: Steve Baird <baird@adacore.com>
+Date:   2026-05-28 15:57:49 +0200
+
+ada: Deep delta aggregates incorrectly rejected with -gnatX.
+
+To enable the use of deep delta aggregates, it should only be necessary to
+enable core extensions (e.g., via -gnatX) as opposed to enabling all
+extensions (e.g., via -gnatX0).
+
+gcc/ada/ChangeLog:
+
+	* doc/gnat_rm/gnat_language_extensions.rst: Correct example
+	to avoid using a not-yet-implemented form of deep delta aggregate.
+	* exp_aggr.adb (Make_Delta_Choice_LHS): Call Core_Extensions_Allowed
+	instead of All_Extensions_Allowed.
+	* par-ch4.adb (P_Simple_Expression): Likewise.
+	* sem_aggr.adb (Resolve_Delta_Array_Aggregate): Likewise.
+	* gnat_rm.texi: Regenerate.

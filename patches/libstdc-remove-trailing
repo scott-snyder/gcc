@@ -1,0 +1,12 @@
+Bottom: 2b6ae10da28246a09d621c5de119d36c4d544236
+Top:    f2bff0ecbec47f7adb116e25abb9816593236d1a
+Author: Jonathan Wakely <jwakely@redhat.com>
+Date:   2026-05-16 11:17:32 +0100
+
+libstdc++: Remove trailing whitespace in shared_ptr_atomic.h
+
+libstdc++-v3/ChangeLog:
+
+	* include/bits/shared_ptr_atomic.h: Remove trailing whitespace.
+
+(cherry picked from commit 84b23054f18ccde71eec9eba9a201eff2033b503)

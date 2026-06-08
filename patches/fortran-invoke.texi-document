@@ -1,0 +1,13 @@
+Bottom: 861e13edb4f1dceff09175e4f3a7ce52cfbd4e6d
+Top:    487df897a81208b443a9c80f10a7bde75e01ed10
+Author: Tobias Burnus <tburnus@baylibre.com>
+Date:   2026-05-22 15:54:42 +0200
+
+Fortran: invoke.texi - document -fcoarray=shared [PR125416]
+
+gcc/fortran/ChangeLog:
+
+	PR fortran/125416
+	* invoke.texi (fcoarray): Document 'shared'.
+
+(cherry picked from commit dfdee764745f7155503243f32c478ea501b92213)

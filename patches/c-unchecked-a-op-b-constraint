@@ -1,0 +1,41 @@
+Bottom: 1167ed3172d1b17cff1694ced1fa941600d39cdd
+Top:    8cd8385ab3d1ca45ff385953d1fed5352bdf3a31
+Author: Patrick Palka <ppalka@redhat.com>
+Date:   2026-06-04 08:50:11 -0400
+
+c++: unchecked 'A op B' constraint-expression [PR125490]
+
+Here the nonsensical constraint-expression f() == 42 isn't getting rejected
+ahead of time because when parsing we pass no_toplevel_fold_p=true to
+cp_parser_binary_expression, which makes it use build_min instead of
+build_x_binary_op, effectively bypassing the actual processing of the
+operator expression until satisfaction time.  This flag was introduced
+by r145014 to avoid undesirable folding / canonicalization of OpenMP for
+loop conditions, and that's still the only other user of the flag today.
+
+But I think cp_parser_constraint_expression doesn't need to use this
+flag at all because constraint-expression parsing is always templated
+and we (generally) don't fold templated trees.  I think the flag is
+intended to be used only by OpenMP parsing routines.
+
+Note that without this patch we'd go on to reject the constraint-expression
+at satisfaction time, so this first testcase is effectively IFNDR / QoI.
+But this change isn't limited to IFNDR cases, we need to process the
+operator expression at parse time for sake of correct unqualified lookup
+as in the second testcase.
+
+	PR c++/125490
+
+gcc/cp/ChangeLog:
+
+	* parser.cc (cp_parser_constraint_expression): Pass
+	no_toplevel_fold_p=false instead of =true to
+	cp_parser_binary_expression.
+
+gcc/testsuite/ChangeLog:
+
+	* g++.dg/cpp2a/concepts-pr125490.C: New test.
+	* g++.dg/cpp2a/concepts-pr125490a.C: New test.
+
+Reviewed-by: Jason Merrill <jason@redhat.com>
+(cherry picked from commit f7990da34872cfb448d4d1341714508904cb666c)

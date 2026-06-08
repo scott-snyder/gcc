@@ -1,0 +1,12 @@
+Bottom: 756108ddfb18d12beccf9369d00bfc6bed00f602
+Top:    d4ac1352e6fc9fe0b11ec53fdd3515d02b44b2a4
+Author: Piotr Trojanek <trojanek@adacore.com>
+Date:   2026-06-04 17:07:20 +0200
+
+ada: Fix unbalanced parens in comment
+
+Code cleanup.
+
+gcc/ada/ChangeLog:
+
+	* sem_ch9.adb (Analyze_Requeue): Fix unbalanced parens.

@@ -1,0 +1,15 @@
+Bottom: a5080296addb68fcc97993a03d02e5bbf482c35c
+Top:    9f378015e42680b4e830b8bbb95e13130269b5d5
+Author: Eric Botcazou <ebotcazou@adacore.com>
+Date:   2026-06-02 18:15:14 +0200
+
+ada: Add warning for too large return object in extended return statement
+
+The return object may be allocated directly on the return or secondary stack
+by the front-end, in other words be the renaming of an allocator.
+
+gcc/ada/ChangeLog:
+
+	* gcc-interface/decl.cc (gnat_to_gnu_entity) <E_Variable>: Do not
+	give the warning about too large a size here but...
+	* gcc-interface/utils2.cc (build_allocator): ...here instead.

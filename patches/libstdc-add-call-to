@@ -1,0 +1,14 @@
+Bottom: ba52691e022b789ee68f754777dad88c90e5a144
+Top:    9b016241c3c7bfdbba9a436eb4d75abbb1e6c356
+Author: Jonathan Wakely <jwakely@redhat.com>
+Date:   2026-05-19 09:43:33 +0100
+
+libstdc++: Add call to test_format in std/time/clock/local/io.cc
+
+This function was defined but not being called at runtime.
+
+libstdc++-v3/ChangeLog:
+
+	* testsuite/std/time/clock/local/io.cc: Call test_format.
+
+(cherry picked from commit 534c08d174fa080902d5e30db0011bed52a24ac3)

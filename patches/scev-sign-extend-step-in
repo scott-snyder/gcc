@@ -1,0 +1,34 @@
+Bottom: 6cce9d7cff0483c762fc840a02574351b1a6c4cb
+Top:    a5a99afdf2f1ee8f844889f890a748c570907aae
+Author: Xi Ruoyao <xry111@xry111.site>
+Date:   2026-05-15 17:50:50 +0800
+
+scev: Sign extend step in peeled converted IV handling [PR 125291]
+
+For 3 iterations of
+
+    unsigned char flagbits;
+    _877 = flagbits_832 + 254;
+    _879 = (int) _877;
+    # prephitmp_880 = PHI <_879(40), 6(41)>
+    _70 = _68 >> prephitmp_880;
+
+The peeled converted IV handling added in r16-3562 incorrectly analyzes
+it as [6, 6 + 254, 6 + 254 * 2] instead of [6, 4, 2].  Then VRP uses the
+intersect of {6, 560, 514} and {2, 4, 6}, i.e. {6} as the possible value
+range, and propagates the constant 6 for _70.
+
+Extend the step (for example, 254 => -2) to fix the issue.
+
+	PR tree-optimization/125291
+
+gcc/
+
+	* tree-scalar-evolution.cc (simplify_peeled_chrec): Sign-extend
+	the step for peeled converted IV.
+
+gcc/testsuite/
+
+	* gcc.c-torture/execute/pr125291.c: New test.
+
+(cherry picked from commit 26aae2119eb79bfbea23b86ea1a58f9a3a0911a6)

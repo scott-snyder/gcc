@@ -1,0 +1,19 @@
+Bottom: 9c5d4b2e44288aa50a4845e486a7f49d77c7a41b
+Top:    578e38c6e279900fe6a6c5aa0b61ce688807d48b
+Author: Jakub Jelinek <jakub@redhat.com>
+Date:   2026-05-14 10:59:41 +0200
+
+c++: Don't check for consteval-only uses inside of USING_STMT [PR125184]
+
+I think a USING_STMT operand shouldn't count as consteval-only use.
+
+2026-05-07  Jakub Jelinek  <jakub@redhat.com>
+
+	PR c++/125184
+	* reflect.cc (check_out_of_consteval_use_r): Don't walk children of
+	USING_STMTs.
+
+	* g++.dg/reflect/using3.C: New test.
+
+Reviewed-by: Jason Merrill <jason@redhat.com>
+(cherry picked from commit d6fc88f22812cc74ddb36871e01f3d56ef383334)

@@ -1,0 +1,32 @@
+Bottom: 8eaa97ee1b9b9d73ed9bd5922d892aa62b040619
+Top:    f396021f11896be638fbbdea0c873c9c0ceef12a
+Author: Lulu Cheng <chenglulu@loongson.cn>
+Date:   2026-05-06 17:09:32 +0800
+
+LoongArch: Fix ICE caused by incomplete split conditions [PR125057].
+
+Since the split conditions in loongarch_split_vector_move are incomplete,
+the following RTL:
+
+	(set (reg:V4DI 32 $f0) (subreg:V4DI (reg:V2DI 32 $f0) 0))
+
+is incorrectly split, leading to an ICE.
+
+This patch fixes the issue by completing the split conditions.
+
+	PR target/125057
+
+gcc/ChangeLog:
+
+	* config/loongarch/loongarch.cc
+	(loongarch_split_vector_move): Complete the split condition.
+	* config/loongarch/loongarch.h (LSX_REG_RTX_P): Delete.
+	(LASX_REG_RTX_P): Delete.
+	(GP_REG_RTX_P): Define macro.
+
+gcc/testsuite/ChangeLog:
+
+	* gcc.target/loongarch/vector/lasx/pr125057.c: New test.
+	* gcc.target/loongarch/vector/lsx/lsx-mov-2.c: New test.
+
+(cherry picked from commit 1bb9817fa87644db91d713808a78d571086d0d78)

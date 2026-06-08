@@ -1,0 +1,16 @@
+Bottom: 944b26c874c58ae68e1b02269323f5debec46b2c
+Top:    19099f41220b54d16b7efebe6d80915dfcd501ce
+Author: Patrick Palka <ppalka@redhat.com>
+Date:   2026-06-04 09:57:42 -0400
+
+libstdc++: Adjust flat_set::swap swapping order
+
+In r17-908 I accidentally made us swap the comparator first, but we
+decided that the container should be swapped first.
+
+libstdc++-v3/ChangeLog:
+
+	* include/std/flat_set (_Flat_set_impl::swap): Swap _M_cont
+	first.
+
+(cherry picked from commit f052dcf8699fa650cda20944fdd3a96104b6830c)

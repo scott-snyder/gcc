@@ -1,0 +1,19 @@
+Bottom: 8053e67eceeb050b474a8e48e0264a3f313c086b
+Top:    2666733dc0270905d0f20722aff2fd51ef4e8321
+Author: Stefan Schulze Frielinghaus <stefansf@gcc.gnu.org>
+Date:   2026-05-11 09:25:29 +0200
+
+s390: Fix dealing with HF vector modes in s390_secondary_reload
+
+Initial HF mode support was added in commit r16-6682-g5d6d56d837c which
+is missing HF vector mode support when dealing with secondary reloads
+for instructions which do not accept relative operands.
+
+gcc/ChangeLog:
+
+	* config/s390/s390.cc (s390_secondary_reload): Add cases for HF
+	vector modes.
+	* config/s390/s390.md: Add modes V{1,2,4,8}HF to mode iterator
+	ALL.
+
+(cherry picked from commit c97767d716303fd74aa8a5aa4c3a5c4aea8c9d99)

@@ -1,0 +1,17 @@
+Bottom: b3029cb0763811dd8ba525fa9358ce53808b6b21
+Top:    4b5c945b95bc56f2d41b72cde786db94d6432842
+Author: Eric Botcazou <ebotcazou@adacore.com>
+Date:   2026-05-28 17:35:36 +0200
+
+ada: Adjust 'Constrained for formal parameters of unchecked union types
+
+GNAT has historically never added extra formal parameters alongside formal
+parameters of unchecked union types, even when they have convention Ada,
+so it cannot compute the 'Constrained attribute for In Out or Out formal
+parameters. This changes the compiler to raise Program_Error in this case.
+
+gcc/ada/ChangeLog:
+
+	* exp_attr.adb (Expand_N_Attribute_Reference) <Constrained>: If the
+	prefix is a non-In formal parameter of an unchecked union type, give
+	a warning and insert a raise statement for Program_Error.

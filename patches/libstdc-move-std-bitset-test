@@ -1,0 +1,17 @@
+Bottom: faff34a001503a11498193cf1bb62679438f4b5a
+Top:    055321d575d6e1bfa51079d96d6df3f47d9a3671
+Author: Jonathan Wakely <jwakely@redhat.com>
+Date:   2026-05-18 23:43:16 +0100
+
+libstdc++: Move std::bitset test to correct directory
+
+I added this test in r16-3435-gbbc0e70b610f19 but I'd previously moved
+the rest of the bitset tests under 20_util, in r13-2778-g4b4b51445f7f3d.
+This moves the lwg4294.cc test where it belongs.
+
+libstdc++-v3/ChangeLog:
+
+	* testsuite/23_containers/bitset/lwg4294.cc: Move to...
+	* testsuite/20_util/bitset/cons/lwg4294.cc: ...here.
+
+(cherry picked from commit 7e0424c107ded5b1cee0c0ece500d30aca9cd3d3)

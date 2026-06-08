@@ -1,0 +1,8 @@
+Bottom: 6cdbd3e33e2e616734aec84c12751a51b03e2d9b
+Top:    faff34a001503a11498193cf1bb62679438f4b5a
+Author: Joseph Myers <josmyers@redhat.com>
+Date:   2026-05-18 20:23:20 +0000
+
+Update gcc sv.po
+
+	* sv.po: Update.

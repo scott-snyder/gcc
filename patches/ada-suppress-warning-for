@@ -1,0 +1,14 @@
+Bottom: eba6f5309512318c4c091306c90da32055601991
+Top:    353c39881b8dca5f62c47fa8028c76e9b15e215d
+Author: Piotr Trojanek <trojanek@adacore.com>
+Date:   2026-05-29 12:07:04 +0200
+
+ada: Suppress warning for quantified expression with filters
+
+If quantified expression has a filter, it becomes less clear whether we should
+warn about quantified variable not being used.
+
+gcc/ada/ChangeLog:
+
+	* sem_ch4.adb (Analyze_Quantified_Expression): If there is a filter,
+	then suppress the warning.

@@ -1,0 +1,11 @@
+Bottom: 34002c12fd7e5fb6f9b70e1427d5a1d4ca9e8d83
+Top:    3adcd4cb62bc45e730f991a164df2500d6423e73
+Author: Ronan Desplanques <desplanques@adacore.com>
+Date:   2026-05-28 15:58:14 +0200
+
+ada: Minor comment and formatting fixes
+
+gcc/ada/ChangeLog:
+
+	* libgnarl/s-interr.adb (User_Handler): Improve comment.
+	(Unprotected_Exchange_Handler): Fix message string.

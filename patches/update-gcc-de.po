@@ -1,0 +1,8 @@
+Bottom: cd2165223a57943ae87a1721a48140720b68d4a7
+Top:    3abe9a6189ceb02c26e0c40ce91a6aef1ee5409f
+Author: Joseph Myers <josmyers@redhat.com>
+Date:   2026-05-05 20:28:02 +0000
+
+Update gcc de.po
+
+	* de.po: Update.

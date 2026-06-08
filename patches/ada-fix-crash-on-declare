@@ -1,0 +1,14 @@
+Bottom: 8add22b638f654198313f36dd9ff02ec67f20189
+Top:    244f3a50455658180c7d4bd3a4d2696295aeb0d7
+Author: Eric Botcazou <ebotcazou@adacore.com>
+Date:   2026-05-28 15:50:11 +0200
+
+ada: Fix crash on declare expression in contract on access to subprogram type
+
+As documented at the end of gen_il-gen-gen_entities.adb, E_Subprogram_Type
+is part of Scope_Kind but, unlike what is said, it lacks Scope_Depth_Value.
+
+gcc/ada/ChangeLog:
+
+	* gen_il-gen-gen_entities.adb (E_Subprogram_Type): Add the missing
+	Scope_Depth_Value field.

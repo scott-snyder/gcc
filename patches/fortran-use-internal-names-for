@@ -1,0 +1,25 @@
+Bottom: 635f97697d1ddac6e30e9d4679cdabd8e1b08c2d
+Top:    0a934018756e97a5230a4260c606a622c0f75daa
+Author: Andre Vehreschild <vehre@gcc.gnu.org>
+Date:   2026-05-19 07:31:15 +0100
+
+Fortran: Use internal names for local symbols.
+
+Prevent collision of Fortran symbols with internally generated symbols by
+prefixing internals with two underscores.
+
+	PR fortran/125021
+
+gcc/fortran/ChangeLog:
+
+	* coarray.cc (check_add_new_comp_handle_array): Prefix internal
+	symbols by two underscores.
+	(create_get_callback): Same.
+	(create_allocated_callback): Same.
+	(create_send_callback): Same.
+
+gcc/testsuite/ChangeLog:
+
+	* gfortran.dg/coarray/pr125021.f90: New test.
+
+(cherry picked from commit fee68dd1b484d5885abb110f1e8753f113db5713)

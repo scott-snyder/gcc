@@ -1,0 +1,36 @@
+Bottom: e49c4b52e2c3a5630a7ad685327ae4043c5aa129
+Top:    12e6e56e7d118a75419346436810f78a516d6c6c
+Author: Zhongyao Chen <chen.zhongyao@zte.com.cn>
+Date:   2026-05-31 09:35:35 -0600
+
+RISC-V: Remove interleaved vector synthesis optimization [PR125215]
+
+This patch removes the "hi/lo" optimization path in interleaved
+stepped constant vector synthesis. This optimization was found
+to be not really better than the fallback merge version. Once the
+overflow issue is fixed, the extra masking makes the code generation
+"even worse". So remove it instead of fixing.
+
+Obsolete tests slp-interleave-[1-5].c are also removed as they were
+specifically designed to verify this now-removed path.
+
+My local test shows no regression.
+
+	PR target/125215
+
+gcc/ChangeLog:
+
+	* config/riscv/riscv-v.cc (expand_const_vector_interleaved_stepped_npatterns):
+	Remove hi/lo optimization and always use the merge fallback.
+
+gcc/testsuite/ChangeLog:
+
+	* gcc.target/riscv/rvv/autovec/pr125215.c: New test.
+	* gcc.target/riscv/rvv/autovec/slp-interleave-1.c: Remove.
+	* gcc.target/riscv/rvv/autovec/slp-interleave-2.c: Remove.
+	* gcc.target/riscv/rvv/autovec/slp-interleave-3.c: Remove.
+	* gcc.target/riscv/rvv/autovec/slp-interleave-4.c: Remove.
+	* gcc.target/riscv/rvv/autovec/slp-interleave-5.c: Remove.
+
+Signed-off-by: Zhongyao Chen <chen.zhongyao@zte.com.cn>
+(cherry picked from commit ecfbd7d1b92886024ac6e94000425b3cd0bd0194)

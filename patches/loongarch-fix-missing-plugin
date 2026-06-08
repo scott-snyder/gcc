@@ -1,0 +1,22 @@
+Bottom: 8814ce62d05178f502b564ab87c65c3f407af85a
+Top:    861e13edb4f1dceff09175e4f3a7ce52cfbd4e6d
+Author: Zhou Qiankang <wszqkzqk@qq.com>
+Date:   2026-05-22 09:39:43 +0800
+
+LoongArch: Fix missing plugin header for cpu-features.h [PR125362]
+
+When compiling GCC plugins that include target headers on LoongArch,
+the build fails because cpu-features.h is not installed during
+`make install-plugin`.  The header, included by loongarch-protos.h,
+was not listed in any variable that feeds PLUGIN_HEADERS.  Add it to
+TM_H, following the same approach used by i386 for i386-cpuinfo.h.
+
+gcc/ChangeLog:
+
+	PR target/125362
+	* config/loongarch/t-loongarch (TM_H): Add
+	common/config/loongarch/cpu-features.h.
+
+Signed-off-by: Zhou Qiankang <wszqkzqk@qq.com>
+
+(cherry picked from commit 61a39811893cf34794e6ffe5ab382882c6a5ddc0)

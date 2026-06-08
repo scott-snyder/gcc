@@ -1,0 +1,6 @@
+Bottom: 0299e038dc787ccc6c9a2632e27e0973920eeb03
+Top:    efdefe5e150d4b10012c3f02912a5c8a08589a18
+Author: scott snyder <sss@karma>
+Date:   2026-06-07 22:41:34 -0400
+
+unique_ptr warning

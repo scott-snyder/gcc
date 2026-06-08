@@ -1,0 +1,14 @@
+Bottom: ae9cc6ad3c8882652a5ff97a5c66b35c6b3a1dbe
+Top:    dfbb6d4711ac8022205572d38251e62c4f9acf8c
+Author: Ronan Desplanques <desplanques@adacore.com>
+Date:   2026-05-28 15:59:01 +0200
+
+ada: Align VxWorks version of System.Interrupts
+
+A recent minor fix to the main System.Interrupts was omitted for the
+VxWorks-specific version. This patch fixes this.
+
+gcc/ada/ChangeLog:
+
+	* libgnarl/s-interr__vxworks.adb (Unprotected_Exchange_Handler): Fix
+	exception message.

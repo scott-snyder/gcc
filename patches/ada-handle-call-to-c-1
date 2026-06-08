@@ -1,0 +1,14 @@
+Bottom: 0ae02bee51591d7a36750398bcd2959b8ffbcefe
+Top:    6e2fdd21d4b73bd7ad895575a0c33c3184afb6ca
+Author: Javier Miranda <miranda@adacore.com>
+Date:   2026-05-28 15:50:10 +0200
+
+ada: Handle call to C++ constructor in generic instantiation
+
+Add missing support for C++ constructor call passed as a generic
+formal subprogram parameter.
+
+gcc/ada/ChangeLog:
+
+	* sem_ch3.adb (Analyze_Subtype_Declaration): Record subtypes
+	inherit the CPP_Class attribute; required for instantiations.

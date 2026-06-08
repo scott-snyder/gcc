@@ -1,0 +1,16 @@
+Bottom: b641030c087c3ecd70a68ff5b59dfed3f20afe3e
+Top:    86adcb8943b5e7212d03c4bca7e0e3f447223e0d
+Author: Denis Mazzucato <mazzucato@adacore.com>
+Date:   2026-05-28 15:50:09 +0200
+
+ada: Enable checks during analysis of expanded dispatching calls
+
+This patch enables the generation of run-time checks during the analysis and
+resolution of expanded dispatching calls. They were previously disabled to avoid
+reporting spurious warnings under the ZFP run-time, but this is no longer
+required.
+
+gcc/ada/ChangeLog:
+
+	* exp_disp.adb (Expand_Dispatching_Call): Remove suppression of checks
+	during analysis of expanded dispatching calls.

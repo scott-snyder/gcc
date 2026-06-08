@@ -1,0 +1,36 @@
+Bottom: 6453f0917b792adf4f33afac60258aff513759d0
+Top:    1043382cc9e836639db88ba1e9b86edf31480a0f
+Author: H.J. Lu <hjl.tools@gmail.com>
+Date:   2026-05-16 05:20:01 +0800
+
+x86-64: Use R11 for DRAP register in preserve_none functions
+
+In 64-bit mode, for preserve_none functions, DRAP may use any register
+except AX, R12–R15, DI, SI (argument registers), SP, and BP. Use R11.
+In non-callee-saved functions, R10 and R13 are also available since they
+are not used for parameter passing.  In 32-bit mode, preserve_none does
+not affect parameter passing, so the current approach remains valid.
+
+DRAP register is used to restore stack pointer in epilogue for stack
+realignment.  Always save and restore DRAP register between prologue
+and epilogue so that stack pointer can be restored.
+
+Tested with CPython 3.14.4 on Linux/x86-64.
+
+gcc/
+
+	PR target/120870
+	* config/i386/i386.cc (ix86_save_reg): Return true for DRAP
+	register early at entry.
+	(find_drap_reg): Use R11_REG in preserve_none functions in
+	64-bit mode.
+
+gcc/testsuite/
+
+	PR target/120870
+	* gcc.target/i386/pr120870-1.c: New test.
+	* gcc.target/i386/pr120870-2.c: Likewise.
+
+Signed-off-by: H.J. Lu <hjl.tools@gmail.com>
+Co-Authored-By: Uros Bizjak <ubizjak@gmail.com>
+(cherry picked from commit 9d5efd46b3329f6b7b0eb2983f317687899caba6)

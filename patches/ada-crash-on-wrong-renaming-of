@@ -1,0 +1,10 @@
+Bottom: 4b5c945b95bc56f2d41b72cde786db94d6432842
+Top:    d6762049e27aec721cc684c461c7b19a43be806a
+Author: Javier Miranda <miranda@adacore.com>
+Date:   2026-05-28 17:36:32 +0200
+
+ada: Crash on wrong renaming of record field
+
+gcc/ada/ChangeLog:
+
+	* sem_ch8.adb (Find_Renamed_Entity): Protect call to First_Formal.

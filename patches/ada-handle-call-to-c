@@ -1,0 +1,18 @@
+Bottom: 86adcb8943b5e7212d03c4bca7e0e3f447223e0d
+Top:    971efc933af5a14e8a19747ad25f57a2becc25eb
+Author: Javier Miranda <miranda@adacore.com>
+Date:   2026-05-28 15:50:10 +0200
+
+ada: Handle call to C++ constructor placed in return statement
+
+Add missing support for C++ constructor call placed in the return
+statement.
+
+gcc/ada/ChangeLog:
+
+	* sem_ch3.adb (Analyze_Object_Declaration): Report an error if the
+	return statement of a function with foreign convention has a call
+	to a C++ constructor.
+	* exp_ch3.adb (Expand_N_Object_Declaration): Handle initialization
+	expression calling a C++ constructor in an extended return statement
+	of a subprogram with Ada convention.

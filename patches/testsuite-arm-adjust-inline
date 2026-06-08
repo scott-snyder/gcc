@@ -1,0 +1,18 @@
+Bottom: 2c88612bbb0a2dc09e6505976cc51d417280aa0f
+Top:    464d47d27e915eff12aaa9776f875a28fb018cc6
+Author: Torbjörn SVENSSON <torbjorn.svensson@foss.st.com>
+Date:   2026-06-01 17:12:00 +0200
+
+testsuite: arm: adjust inline assembler for arm-none-eabi
+
+The fix applied to toplevel-extended-asm-1_0.c in r16-7892-gb02f9495dcf635,
+that defines the symbol as a function, also needs to be applied to
+toplevel-simple-asm-1_0.c.
+
+gcc/testsuite/ChangeLog:
+
+	* gcc.dg/lto/toplevel-simple-asm-1_0.c: Adjust inline assembler
+	for arm-none-eabi.
+
+Signed-off-by: Torbjörn SVENSSON <torbjorn.svensson@foss.st.com>
+(cherry picked from commit 6601cdc2c9d3ec6b9c79f023a8bf83114d5d8b79)

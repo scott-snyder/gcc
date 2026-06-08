@@ -1,0 +1,14 @@
+Bottom: e144c8c8ec7a8edd27af64967ed5bf092beeb0c4
+Top:    02097bd26d53c19839bd6c68d2437b9d8e377e85
+Author: Eric Botcazou <ebotcazou@adacore.com>
+Date:   2026-05-28 17:41:10 +0200
+
+ada: Fix handling of qualified subtype with static predicate in array aggregate
+
+The static predicate is ignored when the choice present in the aggregate is
+anything else than the direct name of the subtype.
+
+gcc/ada/ChangeLog:
+
+	* sem_aggr.adb (Resolve_Array_Aggregate): Analyze the choice before
+	testing whether it is the name of a subtype with a predicate.

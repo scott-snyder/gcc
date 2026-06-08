@@ -1,0 +1,17 @@
+Bottom: 0d250bd4cd5af0dd47806d3c1e39c14f3a1c839b
+Top:    8276ca60b343a4332e72767d9be4c00da095bee4
+Author: Javier Miranda <miranda@adacore.com>
+Date:   2026-05-29 12:05:14 +0200
+
+ada: Inheritance of pragma/aspect unchecked_union
+
+Derived types inherit pragma/aspect uncheched union.
+
+gcc/ada/ChangeLog:
+
+	* sem_ch3.adb (Build_Derived_Record_Type): Record type derivations
+	inherit Is_Unchecked_Union and Has_Unchecked_Union flags.
+	(Inherit_Component): Add discriminals to the associations list.
+	* exp_ch3.adb (Build_Record_Init_Proc): Derivations of Unchecked_Union
+	types don't need an initialization procedure; they reuse the init proc
+	of their parent type.

@@ -1,0 +1,24 @@
+Bottom: 45d1893cf88d36b873442bcbe474fae762922bca
+Top:    df8e1a26421ca9bbd75e5e1cd98a26636087f982
+Author: Jonathan Wakely <jwakely@redhat.com>
+Date:   2026-05-19 11:04:39 +0100
+
+libstdc++: Reduce iterations in PSTL test for Debug Mode
+
+This test often times out, especially on machines with a large number of
+cores when the tests are run with a lot of parallel jobs. I suspect that
+TBB creates a lot of threads due to std::hardware_concurrency() being a
+large number, but because most cores are already busy running other
+tests (due to `make -jN check` with large N) the system gets
+oversubscribed. In Debug Mode, the testcase runs much slower, and often
+times out.
+
+It's probably fine to just test with fewer iterations when Debug Mode is
+active.
+
+libstdc++-v3/ChangeLog:
+
+	* testsuite/25_algorithms/pstl/alg_sorting/minmax_element.cc:
+	Reduce iterations for debug mode.
+
+(cherry picked from commit 6df1f865272fc95f386f5448f3a74486451bb58c)

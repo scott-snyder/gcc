@@ -1,0 +1,22 @@
+Bottom: 31910f454d54ef966956dadcdbfba30cda72b1ed
+Top:    2ec1a1a11e6d14575d856d5dbd4745152ccfa10c
+Author: Jason Merrill <jason@redhat.com>
+Date:   2026-05-15 01:15:25 -0400
+
+c++: constexpr nested empty objects [PR125315]
+
+Here we have one empty subobject inside another; we didn't create a
+CONSTRUCTOR for the outer one, so we don't have it as context for the inner.
+
+	PR c++/125315
+
+gcc/cp/ChangeLog:
+
+	* constexpr.cc (init_subob_ctx): Allow both ctor and object
+	to be null for an empty subobject.
+
+gcc/testsuite/ChangeLog:
+
+	* g++.dg/cpp2a/no_unique_address16.C: New test.
+
+(cherry picked from commit 9f42a810e6693a85ed312ca80854733daba75037)

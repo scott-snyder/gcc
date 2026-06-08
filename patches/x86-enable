@@ -1,0 +1,14 @@
+Bottom: 07988c43d41a5edf9221f69c8e3b997bd81dd168
+Top:    8eaa97ee1b9b9d73ed9bd5922d892aa62b040619
+Author: Richard Biener <rguenther@suse.de>
+Date:   2026-05-06 09:07:26 +0200
+
+[x86] enable avx512_two_epilogues and avx512_masked_epilogues for znver6
+
+This fixes an obvious omission.
+
+	* config/i386/x86-tune.def (avx512_two_epilogues): Enable
+	for m_ZNVER6.
+	(avx512_masked_epilogues): Likewise.
+
+(cherry picked from commit da9fe0aafb08d4feeffcd2ac5782187b51a75912)

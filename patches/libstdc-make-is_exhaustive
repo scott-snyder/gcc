@@ -1,0 +1,26 @@
+Bottom: ad483e366c6b20bb2fded82a9c44281572633392
+Top:    c4d2abebf8eba125fea46a2ce15b4ee9516a944a
+Author: Tomasz Kamiński <tkaminsk@redhat.com>
+Date:   2026-05-21 15:32:28 +0200
+
+libstdc++: Make is_exhaustive const for layout_(left/right)_padded
+
+This is specified as const in the standard, and required to be const-callable
+per layout mapping requirement. This made calls to is_exhaustive on mdspan
+with such layout ill-formed.
+
+libstdc++-v3/ChangeLog:
+
+	* include/std/mdspan (layout_left_padded::is_exhaustive)
+	(layout_righ_padded::is_exhaustive): Mark as const.
+	* testsuite/23_containers/mdspan/layouts/mapping.cc: Test noexcept and
+	const-invocability for is_exhaustive, is_strided, and is_unique.
+	* testsuite/23_containers/mdspan/layouts/padded.cc: Test is_exhaustive on
+	const mapping..
+	* testsuite/23_containers/mdspan/layouts/stride.cc: Likewise.
+	* testsuite/23_containers/mdspan/mdspan.cc: Checks const-invocability
+	for is_exhaustive, is_strided, is_unique.
+
+Reviewed-by: Jonathan Wakely <jwakely@redhat.com>
+Signed-off-by: Tomasz Kamiński <tkaminsk@redhat.com>
+(cherry picked from commit 10aa8833b04b52bb1ba3084bc59de604d7c38229)

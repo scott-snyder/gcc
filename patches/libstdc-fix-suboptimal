@@ -1,0 +1,22 @@
+Bottom: 66df2fd4a31216ee2df485b5e99d396d62b376cc
+Top:    d65ec11d5b291e4c037538d2b6504444d6d3e497
+Author: Patrick Palka <ppalka@redhat.com>
+Date:   2026-06-04 09:57:41 -0400
+
+libstdc++: Fix suboptimal complexity of flat_map::_M_insert
+
+Ever since r16-1742 ranges::inplace_merge is now correctly C++20 iterator
+aware which allows us to idiomatically implement this helper with the
+correct optimal complexity N + M log M instead of N log N.
+
+libstdc++-v3/ChangeLog:
+
+	* include/std/flat_map (_Flat_map_impl::_M_insert): New bool
+	parameter __is_sorted defaulted to false.  Reimplement using
+	views::zip and ranges::inplace_merge.
+	(_Flat_map_impl::insert): In the __sorted_t overload, pass
+	__is_sorted=true to _M_insert.
+
+Reviewed-by: Tomasz Kamiński <tkaminsk@redhat.com>
+Reviewed-by: Jonathan Wakely <jwakely@redhat.com>
+(cherry picked from commit 457c7bb2d3dc605738f044c02c66512770cb7d10)

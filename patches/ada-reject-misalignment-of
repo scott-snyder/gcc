@@ -1,0 +1,13 @@
+Bottom: 9f378015e42680b4e830b8bbb95e13130269b5d5
+Top:    26fda8f7f7a19c1eb7b0f0589fd7294a4a8cb744
+Author: Eric Botcazou <ebotcazou@adacore.com>
+Date:   2026-06-02 18:15:46 +0200
+
+ada: Reject misalignment of objects with address clause
+
+Misaligned objects are meant to be rejected universally by the compiler.
+
+gcc/ada/ChangeLog:
+
+	* gcc-interface/decl.cc (gnat_to_gnu_entity) <E_Variable>: Validate
+	a known alignment on the object even if there is an address clause.

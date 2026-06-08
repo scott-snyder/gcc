@@ -1,0 +1,26 @@
+Bottom: 464d47d27e915eff12aaa9776f875a28fb018cc6
+Top:    1bf1c6ca6cf43cdb5ef9c51205acffd230aa7daf
+Author: Jakub Jelinek <jakub@redhat.com>
+Date:   2026-06-01 17:48:46 +0200
+
+c++: Fix up handling of name independent decls in coroutine lowering [PR125376]
+
+For variables which do have non-NULL DECL_NAME, register_local_var_uses
+uses either that name or name_depth_idx (that itself is a bug as it
+can clash with user variables named that way) for the fields.  In C++26
+we can have multiple _ variables in the same scope, so the following
+testcase is miscompiled by using the same FIELD_DECL multiple times
+(once for the first _ variable, once for the second one).
+
+The following patch fixes it by pretending such variables don't have
+a name, so it uses a serial number then instead.
+
+2026-05-21  Jakub Jelinek  <jakub@redhat.com>
+
+	PR c++/125376
+	* coroutines.cc (register_local_var_uses): Ignore DECL_NAME for
+	name independent decls.
+
+	* g++.dg/coroutines/pr125376.C: New test.
+
+(cherry picked from commit 960e68941db7412cfdfb429161d77db206a06acc)

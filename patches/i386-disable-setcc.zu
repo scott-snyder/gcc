@@ -1,0 +1,29 @@
+Bottom: 030639f9fd035491e4eb987aab56e6b51322ccfa
+Top:    9358afa8d3bcc7e8ee360e31e707cb655fbf7ea9
+Author: Hongyu Wang <hongyu.wang@intel.com>
+Date:   2026-06-01 13:46:02 +0800
+
+i386: Disable SETcc.ZU generation on DMR/NVL via tune flag
+
+Microbenchmark performance on NovaLake/DiamondRapids shows no benefit
+from SETcc.ZU encoding on these cores.  Add X86_TUNE_DISABLE_SETZUCC
+to suppress setzucc generation for DMR/NVL while keeping it enabled
+for other APX-capable targets.
+
+gcc/ChangeLog:
+
+	* config/i386/x86-tune.def (X86_TUNE_DISABLE_SETZUCC): New.
+	Enable for m_DIAMONDRAPIDS | m_NOVALAKE.
+	* config/i386/i386.h (TARGET_DISABLE_SETZUCC): New define.
+	* config/i386/i386.md (*setcc_<mode>_zu): Guard with
+	TARGET_APX_ZU && !TARGET_DISABLE_SETZUCC.
+	(*setcc_di_1, *setcc_<mode>_1_movzbl): Guard with
+	(!TARGET_APX_ZU || TARGET_DISABLE_SETZUCC).
+	(*setcc_qi, *setcc_qi_slp): Emit setzucc only when
+	TARGET_APX_ZU && !TARGET_DISABLE_SETZUCC.
+
+gcc/testsuite/ChangeLog:
+
+	* gcc.target/i386/apx-zu-4.c: New test.
+
+(cherry picked from commit 8ff497c904bb363e52d57c108eba2675d1bcde14)

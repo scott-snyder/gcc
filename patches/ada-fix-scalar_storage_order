@@ -1,0 +1,14 @@
+Bottom: e261b3000c3be421eac7ccb3e87469803a3fd2ff
+Top:    a5080296addb68fcc97993a03d02e5bbf482c35c
+Author: Eric Botcazou <ebotcazou@adacore.com>
+Date:   2026-06-02 18:13:12 +0200
+
+ada: Fix Scalar_Storage_Order not honored for misaligned wrapped scalar
+
+This occurs when the construct is totally scalarized by the SRA pass.
+
+gcc/ada/ChangeLog:
+
+	* gcc-interface/utils.cc (maybe_pad_type): Propagate the flag
+	TYPE_REVERSE_STORAGE_ORDER from the inner type to the record type
+	if the former is also an aggregate type.

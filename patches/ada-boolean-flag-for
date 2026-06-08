@@ -1,0 +1,17 @@
+Bottom: b907b679ea19dcbe89fdd2282089c551e7339eac
+Top:    2201612d941b51a76b54f783d1dd4f65f2282847
+Author: Javier Miranda <miranda@adacore.com>
+Date:   2026-05-28 15:56:51 +0200
+
+ada: Boolean flag for Unsigned_Base_Range aspect is ignored
+
+Unsigned_Base_Range is erroneously enabled when set to False.
+
+gcc/ada/ChangeLog:
+
+	* sem_ch13.adb (Analyze_One_Aspect): For Unsigned_Base_Range aspect,
+	skip generating its corresponding pragma when the aspect is set
+	to False.
+	* sem_ch3.adb (Analyze_Full_Type_Declaration): Fix initialization
+	of local variable Is_Unsigned_Base_Range_Type_Decl to handle
+	Unsigned_Base_Range aspect set to False.

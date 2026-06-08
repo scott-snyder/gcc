@@ -1,0 +1,31 @@
+Bottom: 353c39881b8dca5f62c47fa8028c76e9b15e215d
+Top:    a8424e78ab844e137c0f4f3032627753c3b0e657
+Author: Marc Poulhiès <poulhies@adacore.com>
+Date:   2026-05-29 12:08:54 +0200
+
+ada: Fix bug when reading multibyte utf-8 character
+
+A multibyte utf-8 character has its msb set, which is the sign bit for a
+signed value.
+
+The get_immediate C function, for linux (and others) uses read() when
+the character is read from a terminal. It was using a "char" type, so it
+can be both signed or unsigned (target dependent). On target where char
+is signed, it means that reading a multibyte utf-8 character will
+produce a negative value. For example:
+
+€ = 0xE2 0x82 0xAC
+
+The first byte is 0xE2, which is -30 for a signed char.
+
+Then the value is written in a signed int, still as -30 (0xFFFF_FFE2),
+and the caller fails a range check because 0xFFFF_FFE2 is not in the
+unsigned range for a Character (0..255).
+
+Fixing the variable to an unsigned char avoids the conversion to a
+signed value.
+
+gcc/ada/ChangeLog:
+
+	* sysdep.c (getc_immediate_common): Read character as unsigned
+	value.

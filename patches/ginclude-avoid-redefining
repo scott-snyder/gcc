@@ -1,0 +1,20 @@
+Bottom: 653ec3d896e4b78075cb998df7ccad2692c9ba1b
+Top:    d876515a75e7ccc60f24a27bb208ee017af0c94a
+Author: Collin Funk <collin.funk1@gmail.com>
+Date:   2026-05-03 07:04:41 +0100
+
+ginclude: avoid redefining __STDC_VERSION_LIMITS_H__
+
+We define this macro after including the systems limits.h header which
+may define this macro.  Using glibc-2.43, for example, before this patch
+every file that included limits.h would emit a warning if
+-Wsystem-headers was in use.
+
+    PR c/125161
+
+gcc/
+	* glimits.h (__STDC_VERSION_LIMITS_H__): Only define the macro
+	if it was not already defined.
+
+Signed-off-by: Collin Funk <collin.funk1@gmail.com>
+(cherry picked from commit 85a9b3b56de7c14528b7e536d295545da15440bf)

@@ -1,0 +1,18 @@
+Bottom: 531309aeea20bd5241927a59f5eb8a7b50ba64bb
+Top:    c394c95e33014736bf082a619038c745c1d2ade3
+Author: Javier Miranda <miranda@adacore.com>
+Date:   2026-05-28 15:56:01 +0200
+
+ada: Unsigned_Base_Range aspect (part 8)
+
+Enable this language extension (switch -gnatd.u is no longer required).
+
+gcc/ada/ChangeLog:
+
+	* aspects.adb (Get_Aspect_Id): Enable aspect Unsigned_Base_Range
+	* debug.adb (Debug_Flag_Dot_U): Leave free this switch
+	* par-ch4.adb (Scan_Apostrophe): Enable attribute Unsigned_Base_Range
+	* sem_prag.adb (Analyze_Pragma): Enable pragma Unsigned_Base_Range
+	* doc/gnat_rm/gnat_language_extensions.rst: Document unsigned base range.
+	* gnat_rm.texi: Regenerate.
+	* gnat_ugn.texi: Regenerate.

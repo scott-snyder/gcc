@@ -1,0 +1,38 @@
+Bottom: cef1c32450daa6e3f0f82bcd7aa6e14c8ae01ec3
+Top:    684262f2b55fffa1f8629c9f487fdca43a4b4de6
+Author: Marek Polacek <polacek@redhat.com>
+Date:   2026-05-07 18:11:10 -0400
+
+c++/reflection: odr-used inline var of consteval-only type [PR124770]
+
+wrapup_namespace_globals gives errors for code like
+
+  extern inline int i;
+  int &r = i; // odr-used inline variable is not defined
+
+but because we mark consteval-only vars DECL_EXTERNAL, we also wrongly
+emit the error for:
+
+  inline constexpr info value{};
+  static_assert(value == info{});
+
+where value clearly is defined.  This patch strenghtens the check to
+also check !DECL_INITIAL.  We can't only check DECL_THIS_EXTERN because
+
+  extern constexpr inline info v2{};
+
+is OK.
+
+	PR c++/124770
+
+gcc/cp/ChangeLog:
+
+	* decl.cc (wrapup_namespace_globals): Give the odr-used
+	inline variable error only when !DECL_INITIAL.
+
+gcc/testsuite/ChangeLog:
+
+	* g++.dg/reflect/init18.C: New test.
+
+Reviewed-by: Jason Merrill <jason@redhat.com>
+(cherry picked from commit 6d035aa99c3d1197167e085302d8ce015b950b35)

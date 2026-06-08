@@ -1,0 +1,23 @@
+Bottom: 0a934018756e97a5230a4260c606a622c0f75daa
+Top:    ead2e0fa5311cde090caa1e30abdbaa3cc797bcb
+Author: H.J. Lu <hjl.tools@gmail.com>
+Date:   2026-05-19 14:58:48 +0800
+
+x86: Don't inline memmove for -Os
+
+Update ix86_expand_movmem to return false if optimize_function_for_size_p
+returns true to avoid inlining memmove for -Os.
+
+gcc/
+
+	PR target/125355
+	* config/i386/i386-expand.cc (ix86_expand_movmem): Return false
+	for -Os.
+
+gcc/testsuite/
+
+	PR target/125355
+	* gcc.target/i386/pr125355.c: New test.
+
+Signed-off-by: H.J. Lu <hjl.tools@gmail.com>
+(cherry picked from commit b0f2495634d6c3e40a3a929d2d440eed866dda6d)

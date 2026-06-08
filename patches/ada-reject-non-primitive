@@ -1,0 +1,19 @@
+Bottom: 986d65c251835647049422cb953dcb620e19b435
+Top:    3a1f41628ec98f2e48b19bf8cd7062b0512272e6
+Author: Eric Botcazou <ebotcazou@adacore.com>
+Date:   2026-05-28 17:39:21 +0200
+
+ada: Reject non-primitive operations in Finalizable aspect
+
+The implementation does not support them and allowing them would not bring
+any significant benefit.
+
+gcc/ada/ChangeLog:
+
+	* doc/gnat_rm/gnat_language_extensions.rst
+	(Generalized Finalization): Document the new restriction.
+	* sem_ch13.adb (Resolve_Finalizable_Argument): Adjust wording of
+	error message.
+	(Resolve_Finalization_Procedure.Is_Finalizable_Primitive): Require
+	the procedure to be a primitive operation.
+	* gnat_rm.texi: Regenerate.

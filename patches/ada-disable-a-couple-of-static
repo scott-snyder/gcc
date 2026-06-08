@@ -1,0 +1,16 @@
+Bottom: d4ac1352e6fc9fe0b11ec53fdd3515d02b44b2a4
+Top:    860282fed5229230e677e66c178608d74772b013
+Author: Eric Botcazou <ebotcazou@adacore.com>
+Date:   2026-06-04 17:07:20 +0200
+
+ada: Disable a couple of static accessibility checks in dynamic cases
+
+In accordance with the RM 3.10.2(19,19.1,19.2) rules.
+
+gcc/ada/ChangeLog:
+
+	* exp_ch4.adb (Expand_Allocator_Expression): In the case of access
+	discriminants, pass Zero_On_Dynamic_Level to compute the static
+	accessibility level of the expression.
+	* sem_res.adb (Check_Aliased_Parameter): Pass Zero_On_Dynamic_Level
+	to compute the static accessibility level of actual parameters.

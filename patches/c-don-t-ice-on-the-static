@@ -1,0 +1,33 @@
+Bottom: 3a2549cd1783f94a924d11856921fac0dfe56423
+Top:    23f30acf37c5a267b4f803d584451a08313e384a
+Author: Jakub Jelinek <jakub@redhat.com>
+Date:   2026-06-01 17:51:15 +0200
+
+c++: Don't ICE on the static constexpr expansion-stmt vars during mangling [PR125123]
+
+The following testcase ICEs, because we decide to mangle the (for the time
+being as workaround static constexpr variables created for expansion
+statements).  And if there is more than one in the same function and we
+mangle both, we ICE because they mangle the same.
+
+The problem is that cp_finish_decl does not determine_local_discriminator
+for DECL_ARTIFICIAL vars.
+The following patch fixes that by calling it even for DECL_ARTIFICIAL vars.
+The patch also sets DECL_IGNORED_P on those vars, I think there is no
+value exposing those in the debug information, the iterating is done
+at compile time and all user IMHO cares are the individual user variables
+initialized to whatever was derived from the temporaries.
+
+2026-05-29  Jakub Jelinek  <jakub@redhat.com>
+
+	PR c++/125123
+	* parser.cc (cp_build_range_for_decls): If range_temp or begin
+	are static, set DECL_IGNORED_P on it.
+	* pt.cc (finish_expansion_stmt): Similarly for iter.
+	* decl.cc (cp_finish_decl): Call determine_local_discriminator
+	etc. also for DECL_ARTIFICIAL TREE_STATIC vars.
+
+	* g++.dg/cpp26/expansion-stmt42.C: New test.
+
+Reviewed-by: Jason Merrill <jason@redhat.com>
+(cherry picked from commit 833722e02b083a5828e0f7dbf67ae5456755f0de)

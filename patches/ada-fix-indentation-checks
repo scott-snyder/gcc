@@ -1,0 +1,18 @@
+Bottom: 871599c6969852c587d95caabedb7cccaa8e2054
+Top:    ac476c5696d85d23d23f2e67abe869b6851226ac
+Author: Ronan Desplanques <desplanques@adacore.com>
+Date:   2026-06-02 18:09:13 +0200
+
+ada: Fix indentation checks with "finally"
+
+When the parser encounters the word "finally", it first considers it an
+identifier and then looks ahead and possibly recategorizes it as a
+keyword. The expected level of indentation depends on the final verdict,
+but indentation checks were performed right away. This patch fixes the
+issue by delaying the checks appropriately.
+
+gcc/ada/ChangeLog:
+
+	* par.adb, par-util.adb (Check_Bad_Layout_At): New procedure.
+	* par-ch3.adb (P_Declarative_Item): Use new procedure.
+	* par-ch5.adb (P_Sequence_Of_Statements): Likewise.

@@ -1,0 +1,25 @@
+Bottom: aa5d0b0ff99729a7b5dcaf22c5cc3deef8c9cb7b
+Top:    cef1c32450daa6e3f0f82bcd7aa6e14c8ae01ec3
+Author: Marek Polacek <polacek@redhat.com>
+Date:   2026-05-07 16:40:04 -0400
+
+c++/reflection: ICE with bases_of [PR125206]
+
+Here we crash in strip_typedefs_expr because we recurse on a
+REFLECT_EXPR with TREE_BINFO as its operand, which is not a code this
+function handles.  It seems to me that we don't need to recurse for
+REFLECT_EXPRs at all.  Alternatively, we could just handle TREE_BINFO.
+
+	PR c++/125206
+
+gcc/cp/ChangeLog:
+
+	* tree.cc (strip_typedefs_expr) <case REFLECT_EXPR>: Always
+	return instead of recursing.
+
+gcc/testsuite/ChangeLog:
+
+	* g++.dg/reflect/bases_of4.C: New test.
+
+Reviewed-by: Jason Merrill <jason@redhat.com>
+(cherry picked from commit 694d048d87457e7728b9b5484a9b97cb0e617e40)

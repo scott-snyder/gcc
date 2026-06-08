@@ -1,0 +1,17 @@
+Bottom: c962730323c9dfd9b10269ed892ff0f762e156b5
+Top:    8add22b638f654198313f36dd9ff02ec67f20189
+Author: Javier Miranda <miranda@adacore.com>
+Date:   2026-05-28 15:50:11 +0200
+
+ada: Spurious error on formals with First_Controlling_Parameter type
+
+This patch fixes a spurious error reported by the frontend when
+a dispatching primitive of a tagged type has additional formals
+with types that have the First_Controlling_Parameter aspect.
+
+gcc/ada/ChangeLog:
+
+	* sem_disp.adb (Check_Controlling_Formals): Formals of a type
+	specifying aspect First_Controlling_Parameter are not candidate
+	controlling parameters when they are not the first formal of
+	the dispatching primitive.
