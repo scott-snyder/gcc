@@ -1,8 +1,0 @@
-Bottom: b81005aa6b98259d8186258f48a0a7b1cfb3d2ae
-Top:    f7389649eaf52949a90b4b123b661d7e943f7e28
-Author: Richard Biener <rguenther@suse.de>
-Date:   2026-05-08 08:16:26 +0200
-
-Revert "tree-optimization/120003 - missed jump threading"
-
-This reverts commit 1a13684dfc7286139064f7d7341462c9995cbd1c.
