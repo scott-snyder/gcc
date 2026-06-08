@@ -1,7 +1,7 @@
 {
   "version": 5,
-  "prev": "ccb16b63644304e387a45f3517de81dbfee13188",
-  "head": "f1d3777f92d66e1d592143df5bf9e7fea5de8999",
+  "prev": "7e7267edbf83c859f88a4529c04ba0cda89511b9",
+  "head": "3b762dc6f04bf0f8613d7065267c6f2759330a61",
   "applied": [
     "daily-bump",
     "ginclude-avoid-redefining",
