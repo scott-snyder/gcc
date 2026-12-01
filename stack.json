@@ -1,32 +1,32 @@
 {
   "version": 5,
-  "prev": "8a50c87e91bd88a592ec30b705f6e5946d01b867",
-  "head": "7dd405e778d46cbf8552df9514509c2e3265baf7",
-  "applied": [
+  "prev": "5110670a8747e8e55cd048014f64ba2f6acaed10",
+  "head": "096da3d6e3814aeab097a091efb66908f1789821",
+  "applied": [],
+  "unapplied": [
     "gitignore",
     "make",
     "unique_warning",
     "name-lookup"
   ],
-  "unapplied": [],
   "hidden": [
     "cling"
   ],
   "patches": {
+    "cling": {
+      "oid": "5d56a758efa3846ccf7cdeed7dbcbf3601945b22"
+    },
     "gitignore": {
       "oid": "cc1ca3cf9add9c0fa32e6aded57b397cbb6fe6f9"
     },
     "make": {
       "oid": "647bac579b472173d45d1eb6c3dc4a80115e8164"
     },
-    "unique_warning": {
-      "oid": "768cd00e6c3cd22f5892384fcf9f9b12a86bf7b8"
-    },
     "name-lookup": {
       "oid": "7dd405e778d46cbf8552df9514509c2e3265baf7"
     },
-    "cling": {
-      "oid": "5d56a758efa3846ccf7cdeed7dbcbf3601945b22"
+    "unique_warning": {
+      "oid": "768cd00e6c3cd22f5892384fcf9f9b12a86bf7b8"
     }
   }
 }
