@@ -21991,7 +21991,13 @@ tsubst_expr (tree t, tree args, tsubst_flags_t complain, tree in_decl)
       }
 
     case FIX_TRUNC_EXPR:
-      /* convert_like should have created an IMPLICIT_CONV_EXPR.  */
+      /* convert_like should have created an IMPLICIT_CONV_EXPR, unless we
+	 are on the fold path (ARGS == NULL_TREE), where we can get elements
+	 that were folded outside any template (e.g an NSDMI). In those cases
+	 there is nothing to substitute into them, but seeing one is not an
+	 error.  */
+      if (args == NULL_TREE || !instantiation_dependent_expression_p (t))
+	RETURN (t);
       gcc_unreachable ();
 
     case ADDR_EXPR:
@@ -23446,12 +23452,17 @@ tsubst_expr (tree t, tree args, tsubst_flags_t complain, tree in_decl)
     case CLEANUP_POINT_EXPR:
       /* We shouldn't have built any of these during initial template
 	 generation.  Instead, they should be built during instantiation
-	 in response to the saved STMT_IS_FULL_EXPR_P setting.  */
+	 in response to the saved STMT_IS_FULL_EXPR_P setting - unless we
+	 are on the fold path; see FIX_TRUNC_EXPR above.  */
+      if (args == NULL_TREE || !instantiation_dependent_expression_p (t))
+	RETURN (t);
       gcc_unreachable ();
 
     case TARGET_EXPR:
       /* TARGET_EXPR represents temporary objects and should not appear in
-	 templated trees.  */
+	 templated trees -- but see CLEANUP_POINT_EXPR above.  */
+      if (args == NULL_TREE || !instantiation_dependent_expression_p (t))
+	RETURN (t);
       gcc_unreachable ();
 
     case OFFSET_REF:
@@ -23724,8 +23735,12 @@ tsubst_expr (tree t, tree args, tsubst_flags_t complain, tree in_decl)
       if (tree subst = objcp_tsubst_expr (t, args, complain, in_decl))
 	RETURN (subst);
 
-      /* We shouldn't get here, but keep going if !flag_checking.  */
-      if (flag_checking)
+      /* We shouldn't get here, but keep going if !flag_checking.  On the fold
+	 path (ARGS == NULL_TREE) an already-folded tree has nothing to
+	 substitute; see FIX_TRUNC_EXPR above.  */
+      if (flag_checking
+	  && args != NULL_TREE
+	  && instantiation_dependent_expression_p (t))
 	gcc_unreachable ();
       RETURN (t);
     }
