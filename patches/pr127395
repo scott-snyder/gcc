@@ -1,7 +1,7 @@
 Bottom: a82058e2b147dc19c29dd3eaba18871192ce1f28
-Top:    a82058e2b147dc19c29dd3eaba18871192ce1f28
+Top:    881d8fc2096685242ab1d0a588afb4823c37e760
 Author: sss <sss@karma>
-Date:   2026-12-02 21:28:31 -0500
+Date:   2026-12-02 21:29:34 -0500
 
 Patch for pr127395/126811
 From https://inbox.sourceware.org/gcc-patches/20261006220448.35662-1-iain@sandoe.co.uk/
